@@ -17,7 +17,7 @@ export async function studioRoutes(app: FastifyInstance): Promise<void> {
   app.put("/api/blockpage", async (request) => {
     const body = parse(blockPageSchema, request.body);
     if (body.mode === "redirect" && !/^https?:\/\//i.test(body.redirectUrl)) {
-      throw new HttpError(400, "Fuer den Redirect-Modus wird eine http(s)-URL benoetigt.");
+      throw new HttpError(400, "Für den Redirect-Modus wird eine http(s)-URL benötigt.");
     }
     await setBlockPage(body);
     await audit(actor(request), "blockpage.save", { mode: body.mode, expert: body.expertMode });

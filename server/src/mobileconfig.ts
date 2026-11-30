@@ -62,7 +62,7 @@ export function buildMobileconfig(device: { id: string; name: string; clientId: 
       <key>PayloadVersion</key><integer>1</integer>
     </dict>
   </array>
-  <key>PayloadDescription</key><string>Verschluesseltes DNS (DoH) ueber ${xml(config.primaryHost)}. Sperren gelten auch im Mobilfunk und in fremden WLANs.</string>
+  <key>PayloadDescription</key><string>Verschlüsseltes DNS (DoH) über ${xml(config.primaryHost)}. Sperren gelten auch im Mobilfunk und in fremden WLANs.</string>
   <key>PayloadDisplayName</key><string>Labtoso Network: ${xml(device.name)}</string>
   <key>PayloadIdentifier</key><string>${xml(identifier)}</string>
   ${removal}

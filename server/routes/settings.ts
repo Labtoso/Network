@@ -27,7 +27,7 @@ import { HttpError, parse } from "./util.js";
 
 const run = promisify(execFile);
 
-/** Prueft, ob AdGuard unverschluesseltes DoH annimmt (Voraussetzung fuer Roaming ueber Caddy/Backend). */
+/** Prüft, ob AdGuard unverschlüsseltes DoH annimmt (Voraussetzung für Roaming über Caddy/Backend). */
 async function testAdGuardDoh(url: string): Promise<{ ok: boolean; message: string }> {
   const query = dnsPacket.encode({ type: "query", id: 4242, flags: dnsPacket.RECURSION_DESIRED, questions: [{ type: "A", name: "example.org" }] });
   try {
@@ -85,7 +85,7 @@ export async function settingsRoutes(app: FastifyInstance): Promise<void> {
     try {
       url = normalizeAdGuardUrl(body.url);
     } catch (error) {
-      throw new HttpError(400, error instanceof Error ? error.message : "Ungueltige URL.");
+      throw new HttpError(400, error instanceof Error ? error.message : "Ungültige URL.");
     }
     return { url, user: body.user, pass: body.password ?? current.pass, source: "database" };
   };

@@ -48,8 +48,8 @@ function writeLocal(key: string, value: string): void {
 }
 
 export function AppProvider({ children }: { children: ReactNode }) {
-  const [theme, setThemeState] = useState<ThemeId>("matrix");
-  const [intensity, setIntensityState] = useState(0.7);
+  const [theme, setThemeState] = useState<ThemeId>("midnight-obsidian");
+  const [intensity, setIntensityState] = useState(0);
   const [session, setSessionState] = useState<StoredSession | null>(null);
   const [config, setConfig] = useState<PublicConfig | null>(null);
   const [configError, setConfigError] = useState<string | null>(null);
@@ -111,7 +111,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     const storedTheme = readLocal(THEME_KEY) as ThemeId | null;
-    setTheme(storedTheme ?? "matrix");
+    setTheme(storedTheme ?? "midnight-obsidian");
     const storedIntensity = Number(readLocal(INTENSITY_KEY));
     if (Number.isFinite(storedIntensity) && readLocal(INTENSITY_KEY) !== null) setIntensityState(storedIntensity);
     setSessionState(loadSession());
@@ -131,7 +131,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
 
 export function useApp(): AppState {
   const ctx = useContext(AppContext);
-  if (!ctx) throw new Error("useApp ausserhalb von AppProvider");
+  if (!ctx) throw new Error("useApp außerhalb von AppProvider");
   return ctx;
 }
 

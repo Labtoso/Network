@@ -17,7 +17,7 @@ export function encrypt(plain: string): string {
 
 export function decrypt(payload: string): string {
   const [version, iv, tag, body] = payload.split(".");
-  if (version !== "v1" || !iv || !tag || body === undefined) throw new Error("Ungueltiges Geheimnis-Format.");
+  if (version !== "v1" || !iv || !tag || body === undefined) throw new Error("Ungültiges Geheimnis-Format.");
   const decipher = createDecipheriv("aes-256-gcm", key(), Buffer.from(iv, "base64url"));
   decipher.setAuthTag(Buffer.from(tag, "base64url"));
   return Buffer.concat([decipher.update(Buffer.from(body, "base64url")), decipher.final()]).toString("utf8");

@@ -10,7 +10,7 @@ export function parse<T extends z.ZodTypeAny>(schema: T, value: unknown): z.infe
   const result = schema.safeParse(value ?? {});
   if (!result.success) {
     const issue = result.error.issues[0];
-    throw new HttpError(400, `Ungueltige Eingabe bei "${issue.path.join(".") || "body"}": ${issue.message}`);
+    throw new HttpError(400, `Ungültige Eingabe bei "${issue.path.join(".") || "body"}": ${issue.message}`);
   }
   return result.data;
 }

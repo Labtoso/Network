@@ -40,7 +40,7 @@ export function Devices() {
   const [tab, setTab] = useState<"clients" | "roaming">("clients");
   return (
     <div>
-      <PageTitle title="Geraete" subtitle="AdGuard-Clients und Roaming-Schutz unterwegs" />
+      <PageTitle title="Geräte" subtitle="AdGuard-Clients und Roaming-Schutz unterwegs" />
       <Tabs
         value={tab}
         onChange={setTab}
@@ -76,7 +76,7 @@ function ClientsView() {
       ) : (
         <div className="grid gap-3 md:grid-cols-2">
           {clients.map((client) => (
-            <button key={client.name} type="button" onClick={() => setEditing({ original: client.name, client: structuredClone(client) })} className="rounded-2xl border border-line bg-panel/80 p-4 text-left backdrop-blur transition hover:border-accent/50">
+            <button key={client.name} type="button" onClick={() => setEditing({ original: client.name, client: structuredClone(client) })} className="rounded-xl border border-line bg-panel p-4 text-left transition hover:border-accent/50">
               <div className="flex items-start justify-between gap-2">
                 <p className="font-medium">{client.name}</p>
                 <div className="flex flex-wrap justify-end gap-1">
@@ -94,7 +94,7 @@ function ClientsView() {
 
       <Card title={`Automatisch erkannt (${auto.length})`}>
         {auto.length === 0 ? (
-          <p className="text-sm text-dim">Alle erkannten Geraete sind bereits als Client angelegt.</p>
+          <p className="text-sm text-dim">Alle erkannten Geräte sind bereits als Client angelegt.</p>
         ) : (
           <ul className="divide-y divide-line/50">
             {auto.slice(0, 100).map((client) => (
@@ -157,11 +157,11 @@ function ClientEditor({ original, initial, tags, onClose, onSaved }: { original:
             </>
           )}
           <Toggle label="Nicht im Query-Log speichern" checked={Boolean(client.ignore_querylog)} onChange={(v) => set("ignore_querylog", v)} />
-          <Toggle label="Nicht in Statistik zaehlen" checked={Boolean(client.ignore_statistics)} onChange={(v) => set("ignore_statistics", v)} />
+          <Toggle label="Nicht in Statistik zählen" checked={Boolean(client.ignore_statistics)} onChange={(v) => set("ignore_statistics", v)} />
         </div>
 
         <div className="space-y-3 rounded-xl border border-line p-3">
-          <Toggle label="Globale Dienst-Sperren nutzen" description="Aus: eigene Liste nur fuer dieses Geraet." checked={client.use_global_blocked_services} onChange={(v) => set("use_global_blocked_services", v)} />
+          <Toggle label="Globale Dienst-Sperren nutzen" description="Aus: eigene Liste nur für dieses Gerät." checked={client.use_global_blocked_services} onChange={(v) => set("use_global_blocked_services", v)} />
           {!client.use_global_blocked_services && (
             services.data ? (
               <>
@@ -193,11 +193,11 @@ function ClientEditor({ original, initial, tags, onClose, onSaved }: { original:
         <div className="flex flex-wrap justify-between gap-2 pt-2">
           {original ? (
             <Button variant="danger" icon={<Trash2 className="h-4 w-4" />} onClick={async () => {
-              if (!window.confirm(`Client "${original}" in AdGuard loeschen?`)) return;
-              const ok = await run(() => api(`/api/clients/${encodeURIComponent(original)}/delete`, { body: {} }), "Client geloescht");
+              if (!window.confirm(`Client "${original}" in AdGuard löschen?`)) return;
+              const ok = await run(() => api(`/api/clients/${encodeURIComponent(original)}/delete`, { body: {} }), "Client gelöscht");
               if (ok) onSaved();
             }}>
-              Loeschen
+              Löschen
             </Button>
           ) : <span />}
           <Button variant="primary" loading={busy} onClick={save}>Speichern</Button>
@@ -226,23 +226,23 @@ function RoamingView() {
       <Card>
         <div className="flex flex-wrap items-center justify-between gap-3 text-sm">
           <div className="space-y-1">
-            <p>Durchsetzung unterwegs: <Badge tone={data.settings.enforce ? "ok" : "warn"}>{data.settings.enforce ? "erzwungen" : "nur ausserhalb Heim-WLAN"}</Badge></p>
+            <p>Durchsetzung unterwegs: <Badge tone={data.settings.enforce ? "ok" : "warn"}>{data.settings.enforce ? "erzwungen" : "nur außerhalb Heim-WLAN"}</Badge></p>
             <p>Offline-Cache: <Badge tone={data.settings.offlineCache ? "ok" : "neutral"}>{data.settings.offlineCache ? "aktiv" : "aus"}</Badge></p>
           </div>
-          <Button variant="primary" icon={<Plus className="h-4 w-4" />} onClick={() => setAdding(true)}>Geraet hinzufuegen</Button>
+          <Button variant="primary" icon={<Plus className="h-4 w-4" />} onClick={() => setAdding(true)}>Gerät hinzufügen</Button>
         </div>
-        <p className="mt-3 text-xs leading-relaxed text-dim">Jedes Geraet bekommt eine eigene AdGuard-ClientID. Damit gelten seine Regeln auch im 5G-Mobilfunk und in fremden WLANs. Die Schalter dazu stehen unter Settings → Anti-Bypass.</p>
+        <p className="mt-3 text-xs leading-relaxed text-dim">Jedes Gerät bekommt eine eigene AdGuard-ClientID. Damit gelten seine Regeln auch im 5G-Mobilfunk und in fremden WLANs. Die Schalter dazu stehen unter Settings → Anti-Bypass.</p>
       </Card>
 
       {data.devices.length === 0 ? (
-        <Empty>Noch kein Roaming-Geraet. Lege eins an und installiere das Profil.</Empty>
+        <Empty>Noch kein Roaming-Gerät. Lege eins an und installiere das Profil.</Empty>
       ) : (
         <div className="grid gap-3 md:grid-cols-2">
           {data.devices.map((device) => (
-            <div key={device.id} className="rounded-2xl border border-line bg-panel/80 p-4 backdrop-blur">
+            <div key={device.id} className="rounded-xl border border-line bg-panel p-4">
               <div className="flex items-start justify-between gap-2">
                 <div className="flex items-center gap-2.5">
-                  <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-line text-accent">
+                  <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-fg/5 text-dim">
                     {device.platform === "ios" || device.platform === "macos" ? <Apple className="h-4 w-4" /> : device.platform === "android" ? <Smartphone className="h-4 w-4" /> : <Laptop className="h-4 w-4" />}
                   </span>
                   <div>
@@ -265,8 +265,8 @@ function RoamingView() {
                 <div className="flex gap-1.5">
                   <Button size="sm" icon={<QrIcon className="h-3.5 w-3.5" />} onClick={() => setSetup(device)}>Einrichten</Button>
                   <Button size="sm" variant="danger" icon={<Trash2 className="h-3.5 w-3.5" />} onClick={async () => {
-                    if (!window.confirm(`${device.name} entfernen? Das Profil auf dem Geraet funktioniert danach nicht mehr.`)) return;
-                    const ok = await run(() => api(`/api/roaming/devices/${device.id}/delete`, { body: {} }), "Geraet entfernt");
+                    if (!window.confirm(`${device.name} entfernen? Das Profil auf dem Gerät funktioniert danach nicht mehr.`)) return;
+                    const ok = await run(() => api(`/api/roaming/devices/${device.id}/delete`, { body: {} }), "Gerät entfernt");
                     if (ok) reload();
                   }} />
                 </div>
@@ -276,7 +276,7 @@ function RoamingView() {
         </div>
       )}
 
-      <Sheet open={adding} onClose={() => setAdding(false)} title="Roaming-Geraet hinzufuegen">
+      <Sheet open={adding} onClose={() => setAdding(false)} title="Roaming-Gerät hinzufügen">
         <div className="space-y-4">
           <Input label="Name" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} placeholder="iPhone von Max" />
           <Select label="Plattform" value={form.platform} onChange={(e) => setForm({ ...form, platform: e.target.value as RoamingDevice["platform"] })}>
@@ -284,12 +284,12 @@ function RoamingView() {
           </Select>
           <Select label="AdGuard-Client" value={form.adguardClient} onChange={(e) => setForm({ ...form, adguardClient: e.target.value })}>
             <option value="">Neuen Client mit diesem Namen anlegen</option>
-            {(clients.data?.clients ?? []).map((c) => <option key={c.name} value={c.name}>An bestehenden Client haengen: {c.name}</option>)}
+            {(clients.data?.clients ?? []).map((c) => <option key={c.name} value={c.name}>An bestehenden Client hängen: {c.name}</option>)}
           </Select>
-          <p className="text-xs text-dim">Haengst du das Geraet an einen bestehenden Client, gelten unterwegs exakt dieselben Regeln wie zu Hause.</p>
+          <p className="text-xs text-dim">Hängst du das Gerät an einen bestehenden Client, gelten unterwegs exakt dieselben Regeln wie zu Hause.</p>
           <div className="flex justify-end">
             <Button variant="primary" disabled={!form.name.trim()} onClick={async () => {
-              const created = await run(() => api<RoamingDevice>("/api/roaming/devices", { body: { name: form.name.trim(), platform: form.platform, adguardClient: form.adguardClient || null } }), "Geraet angelegt");
+              const created = await run(() => api<RoamingDevice>("/api/roaming/devices", { body: { name: form.name.trim(), platform: form.platform, adguardClient: form.adguardClient || null } }), "Gerät angelegt");
               if (created) {
                 setAdding(false);
                 setForm({ name: "", platform: "ios", adguardClient: "" });
@@ -322,7 +322,7 @@ function SetupSheet({ device, signingAvailable, onClose, onCopied }: { device: R
                 <QrCode value={link.url} />
                 <a href={link.url} className="text-accent underline underline-offset-4">Profil direkt herunterladen</a>
                 <p className="text-center text-xs text-dim">
-                  Link gueltig bis {new Date(link.expiresAt).toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" })} · {link.signed ? "signiert (wird als verifiziert angezeigt)" : "unsigniert"}
+                  Link gültig bis {new Date(link.expiresAt).toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" })} · {link.signed ? "signiert (wird als verifiziert angezeigt)" : "unsigniert"}
                 </p>
               </div>
             ) : (
@@ -334,9 +334,9 @@ function SetupSheet({ device, signingAvailable, onClose, onCopied }: { device: R
               </Button>
             )}
             <ol className="list-decimal space-y-1 pl-5 text-xs text-dim">
-              <li>QR-Code mit der Kamera scannen und in Safari oeffnen.</li>
+              <li>QR-Code mit der Kamera scannen und in Safari öffnen.</li>
               <li>Einstellungen → Profil geladen → Installieren.</li>
-              <li>Fertig: DNS laeuft verschluesselt ueber DoH, auch im Mobilfunk.</li>
+              <li>Fertig: DNS läuft verschlüsselt über DoH, auch im Mobilfunk.</li>
             </ol>
             {!signingAvailable && <p className="text-xs text-warn">Noch kein Let&apos;s-Encrypt-Zertifikat gefunden, das Profil wird unsigniert ausgeliefert. Es funktioniert trotzdem, iOS zeigt nur &quot;Nicht verifiziert&quot;.</p>}
           </section>
@@ -348,7 +348,7 @@ function SetupSheet({ device, signingAvailable, onClose, onCopied }: { device: R
             <CopyField label="Hostname des privaten DNS-Anbieters" value={device.dotHost} onCopied={onCopied} />
             <ol className="list-decimal space-y-1 pl-5 text-xs text-dim">
               <li>Einstellungen → Netzwerk &amp; Internet → Privates DNS.</li>
-              <li>&quot;Hostname des privaten DNS-Anbieters&quot; waehlen und den Wert oben einfuegen.</li>
+              <li>&quot;Hostname des privaten DNS-Anbieters&quot; wählen und den Wert oben einfügen.</li>
               <li>Speichern. Android nutzt jetzt immer DoT, in jedem Netz.</li>
             </ol>
           </section>

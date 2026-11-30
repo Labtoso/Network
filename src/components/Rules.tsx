@@ -38,11 +38,11 @@ export function Rules() {
 
 const INTERVALS = [
   { value: 0, label: "Nie" },
-  { value: 1, label: "Stuendlich" },
+  { value: 1, label: "Stündlich" },
   { value: 12, label: "Alle 12 Std" },
-  { value: 24, label: "Taeglich" },
+  { value: 24, label: "Täglich" },
   { value: 72, label: "Alle 3 Tage" },
-  { value: 168, label: "Woechentlich" },
+  { value: 168, label: "Wöchentlich" },
 ];
 
 const SUGGESTED = [
@@ -101,7 +101,7 @@ function FiltersView() {
     <div className="space-y-4">
       <Card>
         <div className="flex flex-wrap items-end justify-between gap-3">
-          <Toggle label="DNS-Filterung" description="Hauptschalter fuer alle Listen und Regeln" checked={data.enabled} onChange={async (enabled) => {
+          <Toggle label="DNS-Filterung" description="Hauptschalter für alle Listen und Regeln" checked={data.enabled} onChange={async (enabled) => {
             const next = await run(() => api<FilteringStatus>("/api/filters/config", { method: "PUT", body: { enabled, interval: data.interval } }));
             if (next) setData(next);
           }} />
@@ -124,19 +124,19 @@ function FiltersView() {
           </div>
         </div>
       </Card>
-      <Card title="Sperrlisten" action={<Button size="sm" icon={<Plus className="h-3.5 w-3.5" />} onClick={() => setAdding({ whitelist: false })}>Hinzufuegen</Button>}>
+      <Card title="Sperrlisten" action={<Button size="sm" icon={<Plus className="h-3.5 w-3.5" />} onClick={() => setAdding({ whitelist: false })}>Hinzufügen</Button>}>
         {renderList(data.filters, false)}
       </Card>
-      <Card title="Erlaubnislisten" action={<Button size="sm" icon={<Plus className="h-3.5 w-3.5" />} onClick={() => setAdding({ whitelist: true })}>Hinzufuegen</Button>}>
+      <Card title="Erlaubnislisten" action={<Button size="sm" icon={<Plus className="h-3.5 w-3.5" />} onClick={() => setAdding({ whitelist: true })}>Hinzufügen</Button>}>
         {renderList(data.whitelist_filters, true)}
       </Card>
-      <Sheet open={Boolean(adding)} onClose={() => setAdding(null)} title={adding?.whitelist ? "Erlaubnisliste hinzufuegen" : "Sperrliste hinzufuegen"}>
+      <Sheet open={Boolean(adding)} onClose={() => setAdding(null)} title={adding?.whitelist ? "Erlaubnisliste hinzufügen" : "Sperrliste hinzufügen"}>
         <div className="space-y-4">
           <Input label="Name" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} />
           <Input label="URL oder absoluter Pfad" value={form.url} onChange={(e) => setForm({ ...form, url: e.target.value })} inputMode="url" />
           {!adding?.whitelist && (
             <div>
-              <p className="mb-2 text-xs text-dim">Vorschlaege</p>
+              <p className="mb-2 text-xs text-dim">Vorschläge</p>
               <div className="flex flex-wrap gap-1.5">
                 {SUGGESTED.map((s) => (
                   <button key={s.url} type="button" onClick={() => setForm(s)} className="rounded-full border border-line px-2.5 py-1 text-xs text-dim hover:border-accent hover:text-accent">{s.name}</button>
@@ -146,13 +146,13 @@ function FiltersView() {
           )}
           <div className="flex justify-end">
             <Button variant="primary" disabled={!form.name || !form.url} onClick={async () => {
-              const next = await run(() => api<FilteringStatus>("/api/filters", { body: { ...form, whitelist: Boolean(adding?.whitelist) } }), "Liste hinzugefuegt");
+              const next = await run(() => api<FilteringStatus>("/api/filters", { body: { ...form, whitelist: Boolean(adding?.whitelist) } }), "Liste hinzugefügt");
               if (next) {
                 setData(next);
                 setAdding(null);
                 setForm({ name: "", url: "" });
               }
-            }}>Hinzufuegen</Button>
+            }}>Hinzufügen</Button>
           </div>
         </div>
       </Sheet>
@@ -231,7 +231,7 @@ function CustomRulesView() {
             <li><span className="text-accent">||example.org^</span> sperrt Domain + Subdomains</li>
             <li><span className="text-ok">@@||example.org^</span> erlaubt (Ausnahme)</li>
             <li><span className="text-accent">||ads.*^</span> Wildcard</li>
-            <li><span className="text-accent">/^ad[0-9]+\./</span> regulaerer Ausdruck</li>
+            <li><span className="text-accent">/^ad[0-9]+\./</span> regulärer Ausdruck</li>
             <li>$client=&apos;Name&apos;, $dnstype=AAAA, $important, $denyallow=a.com</li>
             <li>! Kommentar</li>
           </ul>
@@ -249,32 +249,32 @@ function CustomRulesView() {
               ))}
             </div>
             <Input label="Domain" value={builder.domain} onChange={(e) => setBuilder({ ...builder, domain: e.target.value })} placeholder="tiktok.com" />
-            <Input label="Nur fuer Client (optional)" value={builder.client} onChange={(e) => setBuilder({ ...builder, client: e.target.value })} placeholder="iPhone von Max oder 192.168.178.23" />
+            <Input label="Nur für Client (optional)" value={builder.client} onChange={(e) => setBuilder({ ...builder, client: e.target.value })} placeholder="iPhone von Max oder 192.168.178.23" />
             <Select label="DNS-Typ" value={builder.dnstype} onChange={(e) => setBuilder({ ...builder, dnstype: e.target.value })}>
               <option value="">Alle</option>
               {["A", "AAAA", "CNAME", "HTTPS", "TXT", "MX"].map((t) => <option key={t}>{t}</option>)}
             </Select>
             <Checkbox label="Subdomains einschliessen" checked={builder.subdomains} onChange={(v) => setBuilder({ ...builder, subdomains: v })} />
-            <Checkbox label="$important (schlaegt andere Regeln)" checked={builder.important} onChange={(v) => setBuilder({ ...builder, important: v })} />
-            <div className="rounded-xl border border-line bg-bg/60 p-3 font-mono text-xs text-accent">{preview || "…"}</div>
+            <Checkbox label="$important (schlägt andere Regeln)" checked={builder.important} onChange={(v) => setBuilder({ ...builder, important: v })} />
+            <div className="rounded-xl border border-line bg-bg p-3 font-mono text-xs text-accent">{preview || "…"}</div>
             <Button className="w-full" variant="primary" disabled={!preview} icon={<Plus className="h-4 w-4" />} onClick={() => {
               setText((t) => (t.trim() ? `${t.replace(/\n+$/, "")}\n${preview}` : preview));
               setBuilder({ ...builder, domain: "" });
             }}>
-              In Editor uebernehmen
+              In Editor übernehmen
             </Button>
           </div>
         </Card>
-        <Card title="Domain pruefen" icon={<Search className="h-4 w-4" />}>
+        <Card title="Domain prüfen" icon={<Search className="h-4 w-4" />}>
           <div className="space-y-3">
             <Input value={check.name} onChange={(e) => setCheck({ ...check, name: e.target.value })} placeholder="youtube.com" />
             <Input value={check.client} onChange={(e) => setCheck({ ...check, client: e.target.value })} placeholder="Client (optional)" />
             <Button className="w-full" disabled={!check.name} onClick={async () => {
               const result = await run(() => api<{ reason: string; rules?: { text: string }[]; service_name?: string }>("/api/rules/check", { body: check }));
               if (result) setCheckResult(result);
-            }}>Pruefen</Button>
+            }}>Prüfen</Button>
             {checkResult && (
-              <div className="rounded-xl border border-line bg-bg/60 p-3 text-xs">
+              <div className="rounded-xl border border-line bg-bg p-3 text-xs">
                 <p className="flex items-center gap-2">
                   {checkResult.reason.startsWith("Filtered") ? <ShieldBan className="h-4 w-4 text-danger" /> : <CheckCircle2 className="h-4 w-4 text-ok" />}
                   <span className="font-mono">{checkResult.reason}</span>
@@ -320,7 +320,7 @@ function ServicesView() {
           setSaving(false);
         }}>Speichern</Button>}
       >
-        <p className="mb-3 text-xs text-dim">Gilt fuer alle Clients mit &quot;globale Dienst-Sperren&quot;. Pro Geraet abweichend unter Geraete → Client bearbeiten.</p>
+        <p className="mb-3 text-xs text-dim">Gilt für alle Clients mit &quot;globale Dienst-Sperren&quot;. Pro Gerät abweichend unter Geräte → Client bearbeiten.</p>
         <ServicePicker services={data.services} selected={ids} onChange={setIds} />
       </Card>
       <Card title="Freizeit-Zeitplan (global)">
@@ -359,7 +359,7 @@ function RewritesView() {
           <Input label="Antwort (IP oder Domain)" value={form.answer} onChange={(e) => setForm({ ...form, answer: e.target.value })} placeholder="192.168.178.10" />
           <div className="flex gap-2">
             {editing && <Button variant="ghost" onClick={() => { setEditing(null); setForm({ domain: "", answer: "" }); }}>Abbrechen</Button>}
-            <Button variant="primary" disabled={!form.domain || !form.answer} onClick={submit}>{editing ? "Speichern" : "Hinzufuegen"}</Button>
+            <Button variant="primary" disabled={!form.domain || !form.answer} onClick={submit}>{editing ? "Speichern" : "Hinzufügen"}</Button>
           </div>
         </div>
       </Card>
@@ -372,10 +372,10 @@ function RewritesView() {
               <li key={`${r.domain}-${r.answer}`} className="flex items-center gap-3 py-2.5 font-mono text-sm">
                 <span className="min-w-0 flex-1 truncate">{r.domain}</span>
                 <span className="text-dim">→</span>
-                <span className="min-w-0 flex-1 truncate text-accent">{r.answer}</span>
+                <span className="min-w-0 flex-1 truncate text-dim">{r.answer}</span>
                 <button type="button" className="rounded-lg p-1.5 text-dim hover:text-fg" onClick={() => { setEditing(r); setForm(r); }} title="Bearbeiten"><Pencil className="h-4 w-4" /></button>
-                <button type="button" className="rounded-lg p-1.5 text-dim hover:text-danger" title="Loeschen" onClick={async () => {
-                  const next = await run(() => api<{ rewrites: Rewrite[] }>("/api/rewrites/delete", { body: r }), "Rewrite geloescht");
+                <button type="button" className="rounded-lg p-1.5 text-dim hover:text-danger" title="Löschen" onClick={async () => {
+                  const next = await run(() => api<{ rewrites: Rewrite[] }>("/api/rewrites/delete", { body: r }), "Rewrite gelöscht");
                   if (next) setData(next);
                 }}><Trash2 className="h-4 w-4" /></button>
               </li>

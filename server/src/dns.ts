@@ -58,7 +58,7 @@ function errorResponse(query: dnsPacket.Packet | null, wire: Buffer, rcode: numb
   });
 }
 
-/** Antwort fuer eine offline gesperrte Domain: 0.0.0.0 bzw. :: (wie AdGuards Standard-Blockmodus). */
+/** Antwort für eine offline gesperrte Domain: 0.0.0.0 bzw. :: (wie AdGuards Standard-Blockmodus). */
 function blockedResponse(query: dnsPacket.Packet): Buffer {
   const answers: dnsPacket.Answer[] = [];
   for (const question of query.questions ?? []) {
@@ -95,9 +95,9 @@ export interface DnsResult {
 }
 
 /**
- * Kern fuer DoH und DoT: leitet die DNS-Nachricht mit der ClientID an AdGuard Home weiter
- * (AdGuard ordnet sie so dem richtigen Client mit dessen Regeln zu). Faellt AdGuard aus,
- * werden die zuletzt bekannten Sperren lokal durchgesetzt und der Rest ueber FALLBACK_DOH aufgeloest.
+ * Kern für DoH und DoT: leitet die DNS-Nachricht mit der ClientID an AdGuard Home weiter
+ * (AdGuard ordnet sie so dem richtigen Client mit dessen Regeln zu). Fällt AdGuard aus,
+ * werden die zuletzt bekannten Sperren lokal durchgesetzt und der Rest über FALLBACK_DOH aufgelöst.
  */
 export async function resolveDns(clientId: string, wire: Buffer, protocol: "doh" | "dot"): Promise<DnsResult> {
   const query = safeDecode(wire);

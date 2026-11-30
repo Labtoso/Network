@@ -39,7 +39,7 @@ function loadGoogleScript(): Promise<void> {
   return scriptPromise;
 }
 
-/** Offizieller "Mit Google anmelden"-Button (Google Identity Services). Das ID-Token prueft das Backend. */
+/** Offizieller "Mit Google anmelden"-Button (Google Identity Services). Das ID-Token prüft das Backend. */
 export function GoogleButton({ onForbidden, onSuccess }: { onForbidden(email: string | null, message: string): void; onSuccess?(): void }) {
   const { config, setSession, toast } = useApp();
   const ref = useRef<HTMLDivElement>(null);
@@ -79,10 +79,10 @@ export function GoogleButton({ onForbidden, onSuccess }: { onForbidden(email: st
         ref.current.innerHTML = "";
         window.google.accounts.id.renderButton(ref.current, {
           type: "standard",
-          theme: "filled_black",
+          theme: "outline",
           size: "large",
           text: "signin_with",
-          shape: "pill",
+          shape: "rectangular",
           locale: "de",
           width: 280,
         });
@@ -94,13 +94,13 @@ export function GoogleButton({ onForbidden, onSuccess }: { onForbidden(email: st
   }, [config?.googleClientId, onForbidden, onSuccess, setSession, toast]);
 
   if (!config?.googleClientId) {
-    return <p className="text-sm text-danger">Auf dem Server ist keine GOOGLE_CLIENT_ID hinterlegt. Bitte <code>./manage.sh setup</code> ausfuehren.</p>;
+    return <p className="text-sm text-danger">Auf dem Server ist keine GOOGLE_CLIENT_ID hinterlegt. Bitte <code>./manage.sh setup</code> ausführen.</p>;
   }
 
   return (
     <div className="flex flex-col items-center gap-3">
       <div ref={ref} className={busy ? "pointer-events-none opacity-50" : ""} />
-      {busy && <p className="text-xs text-dim">Token wird geprueft…</p>}
+      {busy && <p className="text-xs text-dim">Token wird geprüft…</p>}
       {error && <p className="max-w-xs text-center text-sm text-danger">{error}</p>}
     </div>
   );

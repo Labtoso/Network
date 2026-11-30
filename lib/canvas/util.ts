@@ -1,4 +1,4 @@
-/** Kleiner deterministischer Value-Noise (2D) fuer Stroemungsfelder, ohne Abhaengigkeiten. */
+/** Kleiner deterministischer Value-Noise (2D) für Stroemungsfelder, ohne Abhängigkeiten. */
 const PERM = (() => {
   const p = new Uint8Array(512);
   const base = Array.from({ length: 256 }, (_, i) => i);

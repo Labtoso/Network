@@ -12,7 +12,7 @@ interface Drop {
   offset: number;
 }
 
-/** 1. Matrix: giftgruener Katakana-Regen. Spalten weichen dem Zeiger aus und leuchten in seiner Naehe auf. */
+/** 1. Matrix: giftgrüner Katakana-Regen. Spalten weichen dem Zeiger aus und leuchten in seiner Nähe auf. */
 function createMatrix(): Renderer {
   let size = 16;
   let drops: Drop[] = [];
@@ -71,8 +71,8 @@ function createMatrix(): Renderer {
 
 export const matrixTheme: ThemeDefinition = {
   id: "matrix",
-  name: "Matrix",
-  tagline: "Giftgruener Katakana-Regen",
-  colors: { bg: "#050505", panel: "#0a0f0a", line: "#12301b", fg: "#d1fae5", dim: "#5b8a68", accent: ACCENT, accent2: "#00b32d" },
+  name: "Grün",
+  tagline: "Ruhiges Grün",
+  colors: { bg: "#0b0b0c", panel: "#131316", line: "#26262b", fg: "#ededef", dim: "#8b8b94", accent: "#22c55e", accent2: "#16a34a" },
   create: createMatrix,
 };

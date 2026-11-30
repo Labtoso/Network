@@ -22,11 +22,11 @@ function Toasts() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -12 }}
             className={cx(
-              "pointer-events-auto flex max-w-md items-start gap-2 rounded-xl border bg-panel/95 px-3.5 py-2.5 text-sm shadow-glow backdrop-blur",
-              toast.tone === "error" ? "border-danger/50 text-danger" : toast.tone === "info" ? "border-line text-fg" : "border-accent/40 text-fg",
+              "pointer-events-auto flex max-w-md items-start gap-2 rounded-lg border bg-panel px-3.5 py-2.5 text-sm shadow-glow",
+              toast.tone === "error" ? "border-danger/50 text-danger" : "border-line text-fg",
             )}
           >
-            {toast.tone === "error" ? <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" /> : toast.tone === "info" ? <Info className="mt-0.5 h-4 w-4 shrink-0 text-accent" /> : <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-accent" />}
+            {toast.tone === "error" ? <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" /> : toast.tone === "info" ? <Info className="mt-0.5 h-4 w-4 shrink-0 text-dim" /> : <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-ok" />}
             <span>{toast.text}</span>
           </motion.div>
         ))}

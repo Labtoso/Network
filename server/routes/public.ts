@@ -66,7 +66,7 @@ export async function publicRoutes(app: FastifyInstance): Promise<void> {
     const domain = normalizeDomain(body.domain);
     const ip = request.ip;
     const pending = await prisma.accessRequest.count({ where: { clientIp: ip, status: "pending" } });
-    if (pending >= 5) throw new HttpError(429, "Es sind schon 5 Anfragen von diesem Geraet offen.");
+    if (pending >= 5) throw new HttpError(429, "Es sind schon 5 Anfragen von diesem Gerät offen.");
     const existing = await prisma.accessRequest.findFirst({ where: { clientIp: ip, domain, status: "pending" } });
     if (existing) return reply.code(200).send({ id: existing.id, status: existing.status });
     const who = await identifyClient(ip);
@@ -75,7 +75,7 @@ export async function publicRoutes(app: FastifyInstance): Promise<void> {
     });
     await notifyAdmin(
       "Freigabe angefragt",
-      `${who.name} moechte ${domain} aufrufen.${body.message ? `\nGrund: ${body.message}` : ""}`,
+      `${who.name} möchte ${domain} aufrufen.${body.message ? `\nGrund: ${body.message}` : ""}`,
       `${config.publicUrl}/#settings`,
     );
     return reply.code(201).send({ id: created.id, status: created.status });
@@ -98,7 +98,7 @@ export async function publicRoutes(app: FastifyInstance): Promise<void> {
       throw new HttpError(410, "Der Profil-Link ist abgelaufen. Bitte im Panel einen neuen erzeugen.");
     }
     const device = await prisma.roamingDevice.findUnique({ where: { id: deviceId } });
-    if (!device) throw new HttpError(404, "Geraet existiert nicht mehr.");
+    if (!device) throw new HttpError(404, "Gerät existiert nicht mehr.");
     const plain = buildMobileconfig(device, await getRoaming());
     const { body } = await signMobileconfig(plain);
     reply.header("Content-Type", "application/x-apple-aspen-config");

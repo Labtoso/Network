@@ -100,9 +100,9 @@ export function LiveQueryLog() {
       <div className="mb-3 flex flex-col gap-2 sm:flex-row">
         <label className="relative flex-1">
           <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-dim" />
-          <input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Domain oder Client filtern" className="w-full rounded-xl border border-line bg-bg/60 py-2 pl-9 pr-3 text-sm outline-none focus:border-accent/70" />
+          <input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Domain oder Client filtern" className="w-full rounded-xl border border-line bg-bg py-2 pl-9 pr-3 text-sm outline-none focus:border-accent/70" />
         </label>
-        <div className="flex gap-1 rounded-xl border border-line bg-bg/40 p-1">
+        <div className="flex gap-1 rounded-xl border border-line bg-bg p-1">
           {(["all", "blocked", "allowed"] as const).map((f) => (
             <button key={f} type="button" onClick={() => setFilter(f)} className={cx("flex-1 rounded-lg px-3 py-1 text-xs transition", filter === f ? "bg-accent text-bg" : "text-dim hover:text-fg")}>
               {f === "all" ? "Alle" : f === "blocked" ? "Gesperrt" : "Erlaubt"}
@@ -139,7 +139,7 @@ export function LiveQueryLog() {
                     )}
                   </div>
                   {expanded === key && (
-                    <div className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 bg-bg/40 px-3 pb-3 pt-1 text-[11px]">
+                    <div className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 bg-bg px-3 pb-3 pt-1 text-[11px]">
                       <span className="text-dim">Zeit</span><span>{new Date(entry.time).toLocaleString("de-DE")}</span>
                       <span className="text-dim">Client</span><span>{entry.client_info?.name ? `${entry.client_info.name} (${entry.client})` : entry.client}{entry.client_id ? ` · ID ${entry.client_id}` : ""}</span>
                       <span className="text-dim">Typ</span><span>{entry.question.type} · {entry.client_proto || "dns"}</span>

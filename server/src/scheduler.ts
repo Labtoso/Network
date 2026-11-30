@@ -5,7 +5,7 @@ import { audit } from "./audit.js";
 
 type Logger = { info: (msg: string) => void; warn: (msg: string) => void };
 
-/** Entfernt abgelaufene temporaere Freigaben wieder aus den AdGuard-Benutzerregeln. */
+/** Entfernt abgelaufene temporäre Freigaben wieder aus den AdGuard-Benutzerregeln. */
 export async function expireAccessGrants(log: Logger): Promise<void> {
   const expired = await prisma.accessRequest.findMany({
     where: { status: "approved", expiresAt: { lte: new Date() } },
@@ -30,7 +30,7 @@ export async function expireAccessGrants(log: Logger): Promise<void> {
     });
     for (const row of expired) await audit("system", "access.expired", { domain: row.domain, client: row.clientName });
   } catch (error) {
-    log.warn(`Freigaben konnten nicht zurueckgenommen werden: ${error instanceof Error ? error.message : String(error)}`);
+    log.warn(`Freigaben konnten nicht zurückgenommen werden: ${error instanceof Error ? error.message : String(error)}`);
   }
 }
 
@@ -46,7 +46,7 @@ async function timed(target: string, fn: () => Promise<unknown>): Promise<void> 
   }
 }
 
-/** Misst AdGuard selbst und jeden konfigurierten Upstream einzeln (ueber AdGuards test_upstream_dns). */
+/** Misst AdGuard selbst und jeden konfigurierten Upstream einzeln (über AdGuards test_upstream_dns). */
 export async function sampleLatency(): Promise<void> {
   await timed("adguard", () => ag.status());
   try {
@@ -77,5 +77,5 @@ export function startScheduler(log: Logger): void {
   every(24 * 3600_000, async () => {
     await prisma.auditLog.deleteMany({ where: { createdAt: { lt: new Date(Date.now() - 90 * 86_400_000) } } });
     await prisma.accessRequest.deleteMany({ where: { createdAt: { lt: new Date(Date.now() - 30 * 86_400_000) }, status: { not: "pending" } } });
-  }, "Aufraeumen");
+  }, "Aufräumen");
 }

@@ -28,7 +28,7 @@ export class AuthError extends Error {
   }
 }
 
-/** Prueft das Google ID-Token kryptografisch (Signatur, Audience, Ablauf) und die harte E-Mail-Policy. */
+/** Prüft das Google ID-Token kryptografisch (Signatur, Audience, Ablauf) und die harte E-Mail-Policy. */
 export async function verifyGoogleCredential(credential: string): Promise<Session> {
   if (!config.googleClientId) throw new AuthError("Google Login ist auf dem Server nicht konfiguriert (GOOGLE_CLIENT_ID).", 401);
   let payload;
@@ -36,10 +36,10 @@ export async function verifyGoogleCredential(credential: string): Promise<Sessio
     const ticket = await googleClient.verifyIdToken({ idToken: credential, audience: config.googleClientId });
     payload = ticket.getPayload();
   } catch {
-    throw new AuthError("Das Google-Token ist ungueltig oder abgelaufen.", 401);
+    throw new AuthError("Das Google-Token ist ungültig oder abgelaufen.", 401);
   }
   if (!payload?.email || payload.email_verified !== true) {
-    throw new AuthError("Google hat keine bestaetigte E-Mail-Adresse geliefert.", 401);
+    throw new AuthError("Google hat keine bestätigte E-Mail-Adresse geliefert.", 401);
   }
   const email = payload.email.toLowerCase();
   if (!config.allowedEmails.includes(email)) {
@@ -64,7 +64,7 @@ export async function verifySessionToken(token: string): Promise<Session> {
   const { payload } = await jwtVerify(token, secret(), { issuer: "network-admin" });
   if (payload.typ !== "session" || typeof payload.sub !== "string") throw new Error("Falscher Token-Typ.");
   const email = payload.sub.toLowerCase();
-  // Policy wird bei jedem Request erneut geprueft: entfernte Adressen verlieren sofort den Zugang.
+  // Policy wird bei jedem Request erneut geprüft: entfernte Adressen verlieren sofort den Zugang.
   if (!config.allowedEmails.includes(email)) throw new AuthError("Account nicht mehr freigeschaltet.", 403);
   return {
     email,
@@ -73,7 +73,7 @@ export async function verifySessionToken(token: string): Promise<Session> {
   };
 }
 
-/** Kurzlebiges Download-Token, z. B. fuer .mobileconfig-Links, die Safari ohne Header oeffnet. */
+/** Kurzlebiges Download-Token, z. B. für .mobileconfig-Links, die Safari ohne Header öffnet. */
 export async function issuePurposeToken(purpose: string, subject: string, minutes: number): Promise<string> {
   return new SignJWT({ typ: purpose })
     .setProtectedHeader({ alg: "HS256" })

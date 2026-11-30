@@ -40,7 +40,7 @@ async function poll(): Promise<void> {
     }
     for (const entry of fresh) newestMs = Math.max(newestMs, Date.parse(entry.time) || 0);
     if (fresh.length) {
-      fresh.reverse(); // aelteste zuerst senden
+      fresh.reverse(); // älteste zuerst senden
       for (const listener of listeners) listener(fresh);
     }
   } catch (error) {
@@ -51,7 +51,7 @@ async function poll(): Promise<void> {
   }
 }
 
-/** Ein gemeinsamer Poller fuer alle offenen SSE-Verbindungen (AdGuard hat keinen eigenen Push-Kanal). */
+/** Ein gemeinsamer Poller für alle offenen SSE-Verbindungen (AdGuard hat keinen eigenen Push-Kanal). */
 export function subscribe(listener: Listener, onError: ErrorListener): () => void {
   listeners.add(listener);
   errorListeners.add(onError);
@@ -69,7 +69,7 @@ export function subscribe(listener: Listener, onError: ErrorListener): () => voi
   };
 }
 
-/** Markiert die aktuell sichtbaren Eintraege als gesehen, damit ein neuer Stream nicht alles doppelt liefert. */
+/** Markiert die aktuell sichtbaren Einträge als gesehen, damit ein neuer Stream nicht alles doppelt liefert. */
 export function primeSeen(entries: QueryLogEntry[]): void {
   for (const entry of entries) {
     remember(keyOf(entry));

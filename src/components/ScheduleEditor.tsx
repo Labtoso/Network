@@ -45,12 +45,12 @@ export function ScheduleEditor({ value, onChange }: { value: Schedule | undefine
             </button>
             {span ? (
               <div className="flex flex-1 items-center gap-2 font-mono text-sm">
-                <input type="time" value={msToClock(span.start)} onChange={(e) => setDay(day.key, { ...span, start: clockToMs(e.target.value) })} className="rounded-lg border border-line bg-bg/60 px-2 py-1 outline-none focus:border-accent" />
+                <input type="time" value={msToClock(span.start)} onChange={(e) => setDay(day.key, { ...span, start: clockToMs(e.target.value) })} className="rounded-lg border border-line bg-bg px-2 py-1 outline-none focus:border-accent" />
                 <span className="text-dim">bis</span>
-                <input type="time" value={msToClock(span.end)} onChange={(e) => setDay(day.key, { ...span, end: Math.max(clockToMs(e.target.value), span.start + 60_000) })} className="rounded-lg border border-line bg-bg/60 px-2 py-1 outline-none focus:border-accent" />
+                <input type="time" value={msToClock(span.end)} onChange={(e) => setDay(day.key, { ...span, end: Math.max(clockToMs(e.target.value), span.start + 60_000) })} className="rounded-lg border border-line bg-bg px-2 py-1 outline-none focus:border-accent" />
               </div>
             ) : (
-              <span className="text-xs text-dim">ganztaegig gesperrt</span>
+              <span className="text-xs text-dim">ganztägig gesperrt</span>
             )}
           </div>
         );

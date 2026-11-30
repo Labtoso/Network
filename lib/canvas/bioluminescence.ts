@@ -67,8 +67,8 @@ function createBio(): Renderer {
 
 export const bioluminescenceTheme: ThemeDefinition = {
   id: "bioluminescence",
-  name: "Bioluminescence",
-  tagline: "Dunkles Smaragdgruen #10B981",
-  colors: { bg: "#020a07", panel: "#06140f", line: "#0f3326", fg: "#d1fae5", dim: "#4f8f78", accent: EMERALD, accent2: "#34d399" },
+  name: "Petrol",
+  tagline: "Kühles Petrol",
+  colors: { bg: "#0b0b0c", panel: "#131316", line: "#26262b", fg: "#ededef", dim: "#8b8b94", accent: "#14b8a6", accent2: "#0d9488" },
   create: createBio,
 };

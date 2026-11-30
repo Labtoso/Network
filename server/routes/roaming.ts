@@ -21,7 +21,7 @@ function slugify(name: string): string {
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-+|-+$/g, "")
     .slice(0, 40);
-  return `${base || "geraet"}-${randomBytes(3).toString("hex")}`;
+  return `${base || "gerät"}-${randomBytes(3).toString("hex")}`;
 }
 
 function present(device: Awaited<ReturnType<typeof prisma.roamingDevice.findFirstOrThrow>>) {
@@ -96,7 +96,7 @@ export async function roamingRoutes(app: FastifyInstance): Promise<void> {
   app.post("/api/roaming/devices/:id/delete", async (request) => {
     const { id } = request.params as { id: string };
     const device = await prisma.roamingDevice.findUnique({ where: { id } });
-    if (!device) throw new HttpError(404, "Geraet nicht gefunden.");
+    if (!device) throw new HttpError(404, "Gerät nicht gefunden.");
     try {
       const list = await ag.clients();
       const client = (list.clients ?? []).find((entry) => entry.ids.includes(device.clientId));
@@ -117,7 +117,7 @@ export async function roamingRoutes(app: FastifyInstance): Promise<void> {
   app.post("/api/roaming/devices/:id/profile-link", async (request) => {
     const { id } = request.params as { id: string };
     const device = await prisma.roamingDevice.findUnique({ where: { id } });
-    if (!device) throw new HttpError(404, "Geraet nicht gefunden.");
+    if (!device) throw new HttpError(404, "Gerät nicht gefunden.");
     return { ...(await createProfileLink(device.id)), signed: findCaddyCertificate() !== null };
   });
 }

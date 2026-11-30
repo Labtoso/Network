@@ -25,7 +25,7 @@ export async function dnsQueryRoutes(app: FastifyInstance): Promise<void> {
     const { dns } = request.query as { dns?: string };
     if (!dns) return reply.code(400).type("text/plain").send("Parameter ?dns= fehlt (RFC 8484).");
     const wire = Buffer.from(dns, "base64url");
-    if (wire.length < 12 || wire.length > MAX_DNS_MESSAGE) return reply.code(400).send("Ungueltige DNS-Nachricht.");
+    if (wire.length < 12 || wire.length > MAX_DNS_MESSAGE) return reply.code(400).send("Ungültige DNS-Nachricht.");
     return answer(reply, clientId, wire);
   });
 
@@ -42,6 +42,6 @@ export async function dnsQueryRoutes(app: FastifyInstance): Promise<void> {
     reply
       .code(400)
       .type("text/plain")
-      .send("Jedes Geraet nutzt eine eigene Adresse: /dns-query/<client-id>. Lege das Geraet im Panel unter Geraete > Roaming an."),
+      .send("Jedes Gerät nutzt eine eigene Adresse: /dns-query/<client-id>. Lege das Gerät im Panel unter Geräte > Roaming an."),
   );
 }

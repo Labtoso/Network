@@ -13,7 +13,7 @@ interface Stream {
   chars: string[];
 }
 
-/** 4. Neon Tokyo: Cyan/Magenta-Glyphenstroeme, Glitch-Streifen und ein Perspektivraster; Zeiger zieht Stroeme an. */
+/** 4. Neon Tokyo: Cyan/Magenta-Glyphenströme, Glitch-Streifen und ein Perspektivraster; Zeiger zieht Ströme an. */
 function createNeonTokyo(): Renderer {
   let streams: Stream[] = [];
   let size = 15;
@@ -86,7 +86,7 @@ function createNeonTokyo(): Renderer {
           const image = ctx.getImageData(0, y * devicePixelRatio, ctx.canvas.width, sliceH * devicePixelRatio);
           ctx.putImageData(image, shift * devicePixelRatio, y * devicePixelRatio);
         } catch {
-          /* getImageData kann bei sehr kleinen Flaechen fehlschlagen */
+          /* getImageData kann bei sehr kleinen Flächen fehlschlagen */
         }
       }
     },
@@ -95,8 +95,8 @@ function createNeonTokyo(): Renderer {
 
 export const neonTokyoTheme: ThemeDefinition = {
   id: "neon-tokyo",
-  name: "Neon Tokyo",
-  tagline: "Nachtblau mit Cyan und Magenta",
-  colors: { bg: "#05030f", panel: "#0d0920", line: "#2a1f4d", fg: "#f5e9ff", dim: "#8b7bb5", accent: CYAN, accent2: MAGENTA },
+  name: "Violett",
+  tagline: "Gedecktes Violett",
+  colors: { bg: "#0b0b0c", panel: "#131316", line: "#26262b", fg: "#ededef", dim: "#8b8b94", accent: "#8b5cf6", accent2: "#7c3aed" },
   create: createNeonTokyo,
 };
