@@ -35,7 +35,7 @@ export function ServicePicker({ services, selected, onChange, disabled }: { serv
       <div className="mb-3 flex gap-2">
         <label className="relative flex-1">
           <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-dim" />
-          <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder={`${services.length} Dienste durchsuchen`} className="w-full rounded-xl border border-line bg-bg/60 py-2 pl-9 pr-3 text-sm outline-none focus:border-accent/70" />
+          <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder={`${services.length} Dienste durchsuchen`} className="w-full rounded-xl border border-line bg-bg py-2 pl-9 pr-3 text-sm outline-none focus:border-accent/70" />
         </label>
         <button type="button" onClick={() => setOnlyPopular((v) => !v)} className={cx("rounded-xl border px-3 text-xs", onlyPopular ? "border-accent/60 text-accent" : "border-line text-dim")}>
           {onlyPopular ? "Beliebte" : "Alle"}
@@ -51,7 +51,7 @@ export function ServicePicker({ services, selected, onChange, disabled }: { serv
               type="button"
               onClick={() => toggle(service.id)}
               aria-pressed={active}
-              className={cx("flex items-center gap-2.5 rounded-xl border px-3 py-2.5 text-left text-sm transition", active ? "border-danger/60 bg-danger/10 text-fg" : "border-line bg-bg/40 text-dim hover:border-fg/30 hover:text-fg")}
+              className={cx("flex items-center gap-2.5 rounded-xl border px-3 py-2.5 text-left text-sm transition", active ? "border-danger/60 bg-danger/10 text-fg" : "border-line bg-bg text-dim hover:border-fg/30 hover:text-fg")}
             >
               {src ? (
                 // eslint-disable-next-line @next/next/no-img-element

@@ -12,12 +12,12 @@ import { Badge, Button, Card, ErrorBox, PageTitle, Spinner, StatusDot, cx } from
 
 function Tile({ label, value, sub, icon, tone = "accent" }: { label: string; value: string; sub?: string; icon: React.ReactNode; tone?: "accent" | "danger" }) {
   return (
-    <div className="rounded-2xl border border-line bg-panel/80 p-4 backdrop-blur-md">
-      <div className="flex items-center justify-between text-xs text-dim">
+    <div className="rounded-xl border border-line bg-panel p-4">
+      <div className="flex items-center justify-between text-sm text-dim">
         <span>{label}</span>
-        <span className={tone === "danger" ? "text-danger" : "text-accent"}>{icon}</span>
+        <span className={tone === "danger" ? "text-danger" : "text-dim"}>{icon}</span>
       </div>
-      <p className="mt-2 font-mono text-2xl font-semibold tracking-tight">{value}</p>
+      <p className="mt-2 text-2xl font-semibold tabular-nums">{value}</p>
       {sub && <p className="mt-0.5 text-xs text-dim">{sub}</p>}
     </div>
   );
@@ -32,16 +32,16 @@ function ActivityChart({ queries, blocked, unit }: { queries: number[]; blocked:
       <div className="flex h-36 items-end gap-[3px]">
         {points.map((value, i) => (
           <div key={i} className="group relative flex h-full flex-1 flex-col justify-end" title={`${nf.format(value)} Anfragen, ${nf.format(blockedPoints[i] ?? 0)} gesperrt`}>
-            <div className="w-full rounded-t-sm bg-accent/30 transition group-hover:bg-accent/50" style={{ height: `${(value / max) * 100}%` }}>
-              <div className="w-full rounded-t-sm bg-danger/80" style={{ height: `${value ? ((blockedPoints[i] ?? 0) / value) * 100 : 0}%` }} />
+            <div className="flex w-full flex-col justify-start overflow-hidden rounded-t-sm bg-accent/40 transition-colors group-hover:bg-accent/60" style={{ height: `${(value / max) * 100}%` }}>
+              <div className="w-full bg-danger/70" style={{ height: `${value ? ((blockedPoints[i] ?? 0) / value) * 100 : 0}%` }} />
             </div>
           </div>
         ))}
       </div>
-      <div className="mt-2 flex justify-between font-mono text-[10px] text-dim">
+      <div className="mt-2 flex justify-between text-xs text-dim">
         <span>vor {points.length} {unit === "days" ? "Tagen" : "Std"}</span>
         <span className="flex items-center gap-3">
-          <span className="flex items-center gap-1"><span className="h-2 w-2 rounded-sm bg-accent/40" /> Anfragen</span>
+          <span className="flex items-center gap-1"><span className="h-2 w-2 rounded-sm bg-accent/50" /> Anfragen</span>
           <span className="flex items-center gap-1"><span className="h-2 w-2 rounded-sm bg-danger/80" /> gesperrt</span>
         </span>
         <span>jetzt</span>
@@ -61,10 +61,10 @@ function TopList({ title, rows, tone }: { title: string; rows: Record<string, nu
         <ul className="space-y-2">
           {items.map(([name, count]) => (
             <li key={name} className="relative overflow-hidden rounded-lg px-2.5 py-1.5">
-              <span className={cx("absolute inset-y-0 left-0 rounded-lg", tone === "danger" ? "bg-danger/10" : "bg-accent/10")} style={{ width: `${(count / max) * 100}%` }} />
-              <span className="relative flex justify-between gap-3 font-mono text-xs">
+              <span className={cx("absolute inset-y-0 left-0 rounded-md", tone === "danger" ? "bg-danger/10" : "bg-fg/5")} style={{ width: `${(count / max) * 100}%` }} />
+              <span className="relative flex justify-between gap-3 text-sm">
                 <span className="truncate">{name}</span>
-                <span className="text-dim">{nf.format(count)}</span>
+                <span className="tabular-nums text-dim">{nf.format(count)}</span>
               </span>
             </li>
           ))}
@@ -97,7 +97,7 @@ export function Dashboard({ onNavigate }: { onNavigate(tab: "devices" | "setting
   const protection = data.adguard?.protection_enabled ?? false;
   const setProtection = async (enabled: boolean, minutes?: number) => {
     setBusy(true);
-    const status = await run(() => api<DashboardData["adguard"]>("/api/protection", { body: { enabled, minutes } }), enabled ? "Schutz aktiviert" : minutes ? `Schutz fuer ${minutes} Min pausiert` : "Schutz pausiert");
+    const status = await run(() => api<DashboardData["adguard"]>("/api/protection", { body: { enabled, minutes } }), enabled ? "Schutz aktiviert" : minutes ? `Schutz für ${minutes} Min pausiert` : "Schutz pausiert");
     if (status) setData({ ...data, adguard: status });
     setBusy(false);
   };
@@ -108,11 +108,11 @@ export function Dashboard({ onNavigate }: { onNavigate(tab: "devices" | "setting
 
       {data.adguardError && <ErrorBox message={data.adguardError} />}
 
-      <Card className={cx(protection ? "border-accent/40" : "border-danger/50")}>
+      <Card className={cx(!protection && "border-danger/50")}>
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-3">
-            <span className={cx("flex h-12 w-12 items-center justify-center rounded-2xl border", protection ? "border-accent/50 bg-accent/10 text-accent" : "border-danger/50 bg-danger/10 text-danger")}>
-              {protection ? <Shield className="h-6 w-6" /> : <ShieldOff className="h-6 w-6" />}
+            <span className={cx("flex h-10 w-10 items-center justify-center rounded-lg", protection ? "bg-ok/10 text-ok" : "bg-danger/10 text-danger")}>
+              {protection ? <Shield className="h-5 w-5" /> : <ShieldOff className="h-5 w-5" />}
             </span>
             <div>
               <p className="text-base font-semibold">{protection ? "Schutz aktiv" : "Schutz pausiert"}</p>
@@ -148,8 +148,8 @@ export function Dashboard({ onNavigate }: { onNavigate(tab: "devices" | "setting
       )}
 
       <div className="grid gap-4 lg:grid-cols-3">
-        <Card title="Aktivitaet" icon={<Activity className="h-4 w-4" />} className="lg:col-span-2">
-          {data.stats ? <ActivityChart queries={data.stats.dns_queries ?? []} blocked={data.stats.blocked_filtering ?? []} unit={data.stats.time_units} /> : <p className="text-sm text-dim">Keine Statistik verfuegbar.</p>}
+        <Card title="Aktivität" icon={<Activity className="h-4 w-4" />} className="lg:col-span-2">
+          {data.stats ? <ActivityChart queries={data.stats.dns_queries ?? []} blocked={data.stats.blocked_filtering ?? []} unit={data.stats.time_units} /> : <p className="text-sm text-dim">Keine Statistik verfügbar.</p>}
         </Card>
         <HealthCard data={data} onDuckDns={(duckdns) => { setData({ ...data, duckdns }); toast(duckdns.ok ? "DuckDNS aktualisiert" : duckdns.message, duckdns.ok ? "ok" : "error"); }} />
       </div>
@@ -162,16 +162,16 @@ export function Dashboard({ onNavigate }: { onNavigate(tab: "devices" | "setting
         >
           <AccessRequests compact onChange={reload} />
         </Card>
-        <Card title="Roaming-Schutz" icon={<Wifi className="h-4 w-4" />} action={<Button size="sm" variant="ghost" onClick={() => onNavigate("devices")}>Geraete</Button>}>
+        <Card title="Roaming-Schutz" icon={<Wifi className="h-4 w-4" />} action={<Button size="sm" variant="ghost" onClick={() => onNavigate("devices")}>Geräte</Button>}>
           <p className="text-sm">
-            <span className="font-mono text-accent">{data.roaming.active}</span> von <span className="font-mono">{data.roaming.total}</span> Geraeten in den letzten 24 Std ueber DoH/DoT aktiv.
+            <span className="font-semibold">{data.roaming.active}</span> von <span className="font-semibold">{data.roaming.total}</span> Geräten in den letzten 24 Std über DoH/DoT aktiv.
           </p>
           {data.roaming.stale.length > 0 && (
             <ul className="mt-3 space-y-1.5">
               {data.roaming.stale.map((device) => (
                 <li key={device.id} className="flex items-center gap-2 rounded-lg border border-warn/30 bg-warn/5 px-3 py-2 text-xs text-warn">
                   <AlertTriangle className="h-3.5 w-3.5 shrink-0" />
-                  <span><b>{device.name}</b> meldet sich nicht ueber verschluesseltes DNS ({relative(device.lastSeenAt)}). Moeglicher Bypass oder Profil entfernt.</span>
+                  <span><b>{device.name}</b> meldet sich nicht über verschlüsseltes DNS ({relative(device.lastSeenAt)}). Möglicher Bypass oder Profil entfernt.</span>
                 </li>
               ))}
             </ul>
@@ -212,7 +212,7 @@ function HealthCard({ data, onDuckDns }: { data: DashboardData; onDuckDns(status
             <button
               type="button"
               title="Jetzt aktualisieren"
-              className="rounded-md p-1 text-dim hover:text-accent"
+              className="rounded-md p-1 text-dim hover:text-fg"
               onClick={async () => {
                 setRefreshing(true);
                 const status = await run(() => api<DuckDnsStatus>("/api/system/duckdns-refresh", { body: {} }));

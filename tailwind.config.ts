@@ -21,7 +21,7 @@ const config: Config = {
         mono: ["'JetBrains Mono Variable'", "ui-monospace", "monospace"],
       },
       boxShadow: {
-        glow: "0 0 40px rgb(var(--accent) / 0.12)",
+        glow: "0 8px 24px rgb(0 0 0 / 0.35)",
       },
     },
   },

@@ -52,7 +52,7 @@ export function splitPemChain(pem: string): string[] {
   return pem.match(/-----BEGIN CERTIFICATE-----[\s\S]+?-----END CERTIFICATE-----/g) ?? [];
 }
 
-/** Liefert die Wildcard-faehigen Hostnamen, unter denen DoT-Clients ihre ClientID als erstes Label senden. */
+/** Liefert die Wildcard-fähigen Hostnamen, unter denen DoT-Clients ihre ClientID als erstes Label senden. */
 export function dotBaseHosts(): string[] {
   const hosts = new Set<string>([config.primaryHost]);
   if (config.duckdnsDomain) hosts.add(`${config.duckdnsDomain}.duckdns.org`);

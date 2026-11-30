@@ -4,7 +4,7 @@ import { config } from "./config.js";
 import { resolveDns } from "./dns.js";
 
 /**
- * DNS-over-TLS (RFC 7858) fuer Android "Privates DNS".
+ * DNS-over-TLS (RFC 7858) für Android "Privates DNS".
  * Hostname auf dem Handy: <clientid>.<subdomain>.duckdns.org — die ClientID kommt per SNI.
  * Das Wildcard-Zertifikat stellt Caddy per DNS-01 (DuckDNS) aus; es wird hier nur gelesen.
  */

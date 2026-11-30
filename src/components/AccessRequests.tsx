@@ -32,7 +32,7 @@ export function AccessRequests({ status = "pending", compact = false, onChange }
   const act = async (id: string, action: "approve" | "deny", minutes?: number) => {
     const ok = await run(
       () => api(`/api/access-requests/${id}/${action}`, { body: action === "approve" ? { minutes, scope: "client" } : {} }),
-      action === "approve" ? `Freigegeben fuer ${minutes} Minuten` : "Anfrage abgelehnt",
+      action === "approve" ? `Freigegeben für ${minutes} Minuten` : "Anfrage abgelehnt",
     );
     if (ok) {
       reload();
@@ -43,10 +43,10 @@ export function AccessRequests({ status = "pending", compact = false, onChange }
   return (
     <ul className="space-y-2">
       {rows.slice(0, compact ? 5 : 200).map((row) => (
-        <li key={row.id} className="rounded-xl border border-line bg-bg/40 p-3">
+        <li key={row.id} className="rounded-xl border border-line bg-bg p-3">
           <div className="flex flex-wrap items-start justify-between gap-2">
             <div className="min-w-0">
-              <p className="break-all font-mono text-sm text-accent">{row.domain}</p>
+              <p className="break-all font-mono text-sm text-fg">{row.domain}</p>
               <p className="mt-0.5 text-xs text-dim">
                 {row.clientName ?? row.clientIp} · {relative(row.createdAt)}
               </p>

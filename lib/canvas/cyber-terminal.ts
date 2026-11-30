@@ -21,7 +21,7 @@ function hexLine(): string {
   return `0x${address}  ${bytes.slice(0, 8).join(" ")}  ${bytes.slice(8).join(" ")}  |${ascii.join("")}|`;
 }
 
-/** 2. Cyber-Terminal: Phosphor-Bernstein Hex-Dump-Stroeme mit Scanlines; der Zeiger ist eine Leuchtlupe. */
+/** 2. Cyber-Terminal: Phosphor-Bernstein Hex-Dump-Ströme mit Scanlines; der Zeiger ist eine Leuchtlupe. */
 function createCyberTerminal(): Renderer {
   let lines: Line[] = [];
   let size = 13;
@@ -81,8 +81,8 @@ function createCyberTerminal(): Renderer {
 
 export const cyberTerminalTheme: ThemeDefinition = {
   id: "cyber-terminal",
-  name: "Cyber-Terminal",
-  tagline: "Phosphor-Bernstein #FFB000",
-  colors: { bg: "#0a0700", panel: "#110c02", line: "#3a2a08", fg: "#ffe2a8", dim: "#a07c3a", accent: AMBER, accent2: "#cc8400" },
+  name: "Bernstein",
+  tagline: "Warmes Orange",
+  colors: { bg: "#0b0b0c", panel: "#131316", line: "#26262b", fg: "#ededef", dim: "#8b8b94", accent: "#f59e0b", accent2: "#d97706" },
   create: createCyberTerminal,
 };

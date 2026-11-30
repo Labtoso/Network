@@ -6,7 +6,7 @@ function escape(text: string): string {
   return text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 }
 
-/** Prueft eine AdGuard-Regelzeile grob auf typische Fehler. Gibt eine Meldung oder null zurueck. */
+/** Prüft eine AdGuard-Regelzeile grob auf typische Fehler. Gibt eine Meldung oder null zurück. */
 export function lintRule(line: string): string | null {
   const rule = line.trim();
   if (!rule || rule.startsWith("!") || rule.startsWith("#")) return null;
@@ -15,11 +15,11 @@ export function lintRule(line: string): string | null {
       new RegExp(rule.slice(1, -1));
       return null;
     } catch {
-      return "Ungueltiger regulaerer Ausdruck";
+      return "Ungültiger regulärer Ausdruck";
     }
   }
   if (/\s/.test(rule) && !/^(\d{1,3}\.){3}\d{1,3}\s+\S+$/.test(rule) && !/^[0-9a-f:]+\s+\S+$/i.test(rule) && !rule.includes("$")) return "Leerzeichen in Regel";
-  if (rule.startsWith("||") && !/[\^$|*]/.test(rule.slice(2)) && rule.length > 2) return "Tipp: Regel mit ^ abschliessen, z. B. ||domain.de^";
+  if (rule.startsWith("||") && !/[\^$|*]/.test(rule.slice(2)) && rule.length > 2) return "Tipp: Regel mit ^ abschließen, z. B. ||domain.de^";
   if ((rule.match(/\$/g) ?? []).length > 1 && !rule.startsWith("/")) return "Mehr als ein $ (Modifier mit Komma trennen)";
   return null;
 }
@@ -46,7 +46,7 @@ function highlight(line: string): string {
   return lint ? `<span class="tok-error" title="${escape(lint)}">${html}</span>` : html;
 }
 
-/** Leichter Code-Editor mit Zeilennummern und Syntax-Highlighting fuer AdGuard-Filtersyntax bzw. HTML. */
+/** Leichter Code-Editor mit Zeilennummern und Syntax-Highlighting für AdGuard-Filtersyntax bzw. HTML. */
 export function CodeEditor({ value, onChange, language = "adguard", minHeight = 360 }: { value: string; onChange(value: string): void; language?: "adguard" | "html"; minHeight?: number }) {
   const pre = useRef<HTMLPreElement>(null);
   const gutter = useRef<HTMLDivElement>(null);
@@ -71,8 +71,8 @@ export function CodeEditor({ value, onChange, language = "adguard", minHeight = 
   };
 
   return (
-    <div className="code-editor relative flex overflow-hidden rounded-xl border border-line bg-bg/80" style={{ height: minHeight }}>
-      <div ref={gutter} aria-hidden="true" className="w-11 shrink-0 select-none overflow-hidden border-r border-line/60 bg-bg/60 py-3 pr-2 text-right font-mono text-[11px] leading-[1.6] text-dim/70" style={{ fontSize: 13 }}>
+    <div className="code-editor relative flex overflow-hidden rounded-xl border border-line bg-bg" style={{ height: minHeight }}>
+      <div ref={gutter} aria-hidden="true" className="w-11 shrink-0 select-none overflow-hidden border-r border-line/60 bg-bg py-3 pr-2 text-right font-mono text-[11px] leading-[1.6] text-dim/70" style={{ fontSize: 13 }}>
         {lines.map((_, i) => (
           <div key={i}>{i + 1}</div>
         ))}

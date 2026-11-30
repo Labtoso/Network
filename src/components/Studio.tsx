@@ -1,7 +1,7 @@
 "use client";
 
 import { THEMES, type ThemeId } from "@canvas/index";
-import { Code2, ExternalLink, Monitor, Save, Smartphone, Sparkles } from "lucide-react";
+import { ExternalLink, LayoutTemplate, Monitor, Save, Smartphone } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { api } from "@/lib/api";
 import { useApp, useResource } from "@/lib/store";
@@ -15,7 +15,7 @@ const EXPERT_TEMPLATE = `<!doctype html>
 <html lang="de">
 <head><title>Gesperrt</title></head>
 <body class="min-h-screen bg-black text-white flex items-center justify-center p-6">
-  <div class="max-w-md w-full rounded-2xl border border-white/10 bg-white/5 p-8 text-center">
+  <div class="max-w-md w-full rounded-xl border border-white/10 bg-white/5 p-8 text-center">
     <h1 class="text-3xl font-bold">{domain} ist gesperrt</h1>
     <p class="mt-3 text-white/60">Hallo {client_name}, diese Seite ist gerade nicht erlaubt.</p>
     <p class="mt-6 font-mono text-2xl text-emerald-400">{time_remaining}</p>
@@ -88,11 +88,11 @@ export function Studio() {
   return (
     <div>
       <PageTitle
-        title="Block-Page Studio"
-        subtitle="So sieht ein gesperrtes Geraet die Seite"
+        title="Sperrseite"
+        subtitle="Was ein gesperrtes Gerät angezeigt bekommt"
         action={<Button variant="primary" icon={<Save className="h-4 w-4" />} disabled={!dirty} loading={saving} onClick={async () => {
           setSaving(true);
-          const saved = await run(() => api<BlockPageConfig>("/api/blockpage", { method: "PUT", body: draft }), "Sperrseite veroeffentlicht");
+          const saved = await run(() => api<BlockPageConfig>("/api/blockpage", { method: "PUT", body: draft }), "Sperrseite veröffentlicht");
           if (saved) setData(saved);
           setSaving(false);
         }}>Speichern</Button>}
@@ -103,9 +103,9 @@ export function Studio() {
           <Card title="Modus">
             <div className="grid grid-cols-2 gap-2">
               {(["studio", "redirect"] as const).map((mode) => (
-                <button key={mode} type="button" onClick={() => set("mode", mode)} className={cx("rounded-xl border p-3 text-left transition", draft.mode === mode ? "border-accent bg-accent/10" : "border-line hover:border-fg/30")}>
-                  <p className="flex items-center gap-2 text-sm font-medium">{mode === "studio" ? <Sparkles className="h-4 w-4 text-accent" /> : <ExternalLink className="h-4 w-4 text-accent" />}{mode === "studio" ? "B · Live-Studio" : "A · Redirect"}</p>
-                  <p className="mt-1 text-xs text-dim">{mode === "studio" ? "Eigene Sperrseite im Theme" : "Auf externe URL umleiten"}</p>
+                <button key={mode} type="button" onClick={() => set("mode", mode)} className={cx("rounded-xl border p-3 text-left transition", draft.mode === mode ? "border-accent bg-accent/5" : "border-line hover:border-fg/30")}>
+                  <p className="flex items-center gap-2 text-sm font-medium">{mode === "studio" ? <LayoutTemplate className="h-4 w-4 text-dim" /> : <ExternalLink className="h-4 w-4 text-dim" />}{mode === "studio" ? "Eigene Sperrseite" : "Weiterleitung"}</p>
+                  <p className="mt-1 text-xs text-dim">{mode === "studio" ? "Im Panel gestaltet" : "Auf eine externe URL"}</p>
                 </button>
               ))}
             </div>
@@ -116,11 +116,11 @@ export function Studio() {
 
           {draft.mode === "studio" && (
             <Card>
-              <Tabs value={tab} onChange={(t) => { setTab(t); set("expertMode", t === "expert"); }} items={[{ id: "content", label: "Bausteine", icon: <Sparkles className="h-4 w-4" /> }, { id: "expert", label: "Experte", icon: <Code2 className="h-4 w-4" /> }]} />
+              <Tabs value={tab} onChange={(t) => { setTab(t); set("expertMode", t === "expert"); }} items={[{ id: "content", label: "Inhalt" }, { id: "expert", label: "Eigenes HTML" }]} />
               <div className="mb-3 flex flex-wrap items-center gap-1.5">
-                <span className="text-xs text-dim">Variable einfuegen:</span>
+                <span className="text-xs text-dim">Variable einfügen:</span>
                 {VARIABLES.map((v) => (
-                  <button key={v} type="button" onMouseDown={(e) => e.preventDefault()} onClick={() => insertVariable(v)} className="rounded-full border border-accent/40 px-2 py-0.5 font-mono text-[11px] text-accent hover:bg-accent/10">{v}</button>
+                  <button key={v} type="button" onMouseDown={(e) => e.preventDefault()} onClick={() => insertVariable(v)} className="rounded-md bg-fg/5 px-2 py-0.5 font-mono text-xs text-fg hover:bg-fg/10">{v}</button>
                 ))}
               </div>
 
@@ -138,12 +138,12 @@ export function Studio() {
                   </Select>
                   <div className="space-y-2.5 rounded-xl border border-line p-3">
                     <Toggle label="Domain anzeigen" checked={draft.showDomain} onChange={(v) => set("showDomain", v)} />
-                    <Toggle label="Geraetename anzeigen" checked={draft.showClient} onChange={(v) => set("showClient", v)} />
-                    <Toggle label="Live-Countdown" description="Zeit bis zum naechsten Freizeit-Fenster aus dem AdGuard-Zeitplan" checked={draft.showCountdown} onChange={(v) => set("showCountdown", v)} />
+                    <Toggle label="Gerätename anzeigen" checked={draft.showClient} onChange={(v) => set("showClient", v)} />
+                    <Toggle label="Live-Countdown" description="Zeit bis zum nächsten Freizeit-Fenster aus dem AdGuard-Zeitplan" checked={draft.showCountdown} onChange={(v) => set("showCountdown", v)} />
                     <Toggle label="„Zugang anfordern“-Button" description="Anfrage landet im Dashboard, Freigabe mit einem Tipp" checked={draft.showRequestButton} onChange={(v) => set("showRequestButton", v)} />
                   </div>
-                  {draft.showRequestButton && <TextArea label="Hinweis ueber dem Button" rows={2} value={draft.requestHint} onChange={(e) => set("requestHint", e.target.value)} {...track("requestHint")} />}
-                  <Input label="Fusszeile" value={draft.footer} onChange={(e) => set("footer", e.target.value)} {...track("footer")} />
+                  {draft.showRequestButton && <TextArea label="Hinweis über dem Button" rows={2} value={draft.requestHint} onChange={(e) => set("requestHint", e.target.value)} {...track("requestHint")} />}
+                  <Input label="Fußzeile" value={draft.footer} onChange={(e) => set("footer", e.target.value)} {...track("footer")} />
                 </div>
               ) : (
                 <div className="space-y-3">
@@ -160,7 +160,7 @@ export function Studio() {
           <Card title="Vorschau-Daten">
             <div className="grid grid-cols-2 gap-3">
               <Input label="Domain" value={sample.domain} onChange={(e) => setSample({ ...sample, domain: e.target.value })} />
-              <Input label="Geraet" value={sample.clientName} onChange={(e) => setSample({ ...sample, clientName: e.target.value })} />
+              <Input label="Gerät" value={sample.clientName} onChange={(e) => setSample({ ...sample, clientName: e.target.value })} />
               <Input label="Restzeit (Min)" type="number" min={0} value={sample.remainingMinutes} onChange={(e) => setSample({ ...sample, remainingMinutes: Math.max(0, Number(e.target.value)) })} />
             </div>
           </Card>
@@ -181,13 +181,13 @@ export function Studio() {
         >
           {draft.mode === "redirect" ? (
             <div className="flex h-[560px] flex-col items-center justify-center gap-2 rounded-xl border border-dashed border-line text-center text-sm text-dim">
-              <ExternalLink className="h-6 w-6 text-accent" />
+              <ExternalLink className="h-6 w-6 text-dim" />
               Gesperrte Aufrufe werden per HTTP 302 umgeleitet nach
               <span className="max-w-full break-all px-4 font-mono text-accent">{draft.redirectUrl.replace("{domain}", sample.domain).replace("{client_name}", encodeURIComponent(sample.clientName)) || "…"}</span>
             </div>
           ) : (
-            <div className="flex justify-center rounded-xl bg-black/40 p-3">
-              <div className={cx("overflow-hidden border border-line bg-black shadow-glow transition-all", device === "mobile" ? "h-[640px] w-[340px] rounded-[2.2rem] border-[6px]" : "h-[560px] w-full rounded-xl")}>
+            <div className="flex justify-center rounded-lg bg-bg p-3">
+              <div className={cx("overflow-hidden border border-line bg-black transition-all", device === "mobile" ? "h-[640px] w-[340px] rounded-2xl" : "h-[560px] w-full rounded-xl")}>
                 <iframe title="Sperrseiten-Vorschau" srcDoc={preview} sandbox="allow-scripts" className="h-full w-full" />
               </div>
             </div>

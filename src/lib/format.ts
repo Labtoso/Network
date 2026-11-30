@@ -57,7 +57,7 @@ export function reasonLabel(reason: string): { label: string; tone: "ok" | "bloc
     case "FilteredParental":
       return { label: "Gesperrt (Jugendschutz)", tone: "block" };
     case "FilteredInvalid":
-      return { label: "Ungueltig", tone: "block" };
+      return { label: "Ungültig", tone: "block" };
     case "NotFilteredWhiteList":
       return { label: "Erlaubt (Regel)", tone: "allow" };
     case "Rewrite":

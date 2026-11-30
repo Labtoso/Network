@@ -59,8 +59,8 @@ function createMidnight(): Renderer {
 
 export const midnightObsidianTheme: ThemeDefinition = {
   id: "midnight-obsidian",
-  name: "Midnight Obsidian",
-  tagline: "Stealth-Schwarz mit Eisblau #38BDF8",
-  colors: { bg: "#050608", panel: "#0b0e13", line: "#1a2230", fg: "#e2e8f0", dim: "#64748b", accent: ICE, accent2: "#0ea5e9" },
+  name: "Blau",
+  tagline: "Klassisches Blau (Standard)",
+  colors: { bg: "#0b0b0c", panel: "#131316", line: "#26262b", fg: "#ededef", dim: "#8b8b94", accent: "#3b82f6", accent2: "#2563eb" },
   create: createMidnight,
 };

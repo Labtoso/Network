@@ -9,7 +9,7 @@ import type { AuditEntry, GeneralSettings, RoamingSettings, SettingsResponse, Sy
 import { AccessRequests } from "./AccessRequests";
 import { AdGuardForm } from "./AdGuardForm";
 import { ThemePicker } from "./ThemePicker";
-import { Badge, Button, Card, Checkbox, ErrorBox, Input, PageTitle, Spinner, StatusDot } from "./ui";
+import { Badge, Button, Card, Checkbox, ErrorBox, Input, PageTitle, Spinner, StatusDot, Toggle } from "./ui";
 
 export function SettingsView({ onOpenWizard }: { onOpenWizard(): void }) {
   const { theme, setTheme, intensity, setIntensity, setSession, run } = useApp();
@@ -29,11 +29,14 @@ export function SettingsView({ onOpenWizard }: { onOpenWizard(): void }) {
       <PageTitle title="Settings" subtitle={data.publicUrl} />
 
       <Card title="Darstellung" icon={<Palette className="h-4 w-4" />}>
+        <p className="mb-3 text-sm text-dim">Akzentfarbe</p>
         <ThemePicker value={theme} onChange={(id) => setTheme(id, true)} />
-        <label className="mt-4 block">
-          <span className="mb-2 flex justify-between text-xs text-dim"><span>Canvas-Intensitaet</span><span className="font-mono">{Math.round(intensity * 100)}%</span></span>
-          <input type="range" min={0} max={100} value={Math.round(intensity * 100)} onChange={(e) => setIntensity(Number(e.target.value) / 100)} className="w-full accent-[rgb(var(--accent))]" />
-        </label>
+        <div className="mt-4 space-y-3 border-t border-line pt-4">
+          <Toggle label="Animierter Hintergrund" description="Dezente Animation hinter dem Panel. Standardmäßig aus." checked={intensity > 0} onChange={(on) => setIntensity(on ? 0.5 : 0)} />
+          {intensity > 0 && (
+            <input type="range" min={10} max={100} value={Math.round(intensity * 100)} onChange={(e) => setIntensity(Number(e.target.value) / 100)} className="w-full accent-[rgb(var(--accent))]" aria-label="Intensität" />
+          )}
+        </div>
       </Card>
 
       <AntiBypassCard roaming={data.roaming} onSaved={(roaming) => setData({ ...data, roaming })} />
@@ -109,13 +112,13 @@ function AntiBypassCard({ roaming, onSaved }: { roaming: RoamingSettings; onSave
           label="Unterwegs- & Hotspot-Schutz erzwingen (Roaming Policy Enforcement)"
           checked={draft.enforce}
           onChange={(enforce) => setDraft({ ...draft, enforce })}
-          description="An: Profile erzwingen verschluesseltes DNS in jedem Netz (WLAN, Hotspot, 5G) und sperren das Abschalten. Aus: im Heim-WLAN wird das lokale DNS genutzt, nur unterwegs DoH."
+          description="An: Profile erzwingen verschlüsseltes DNS in jedem Netz (WLAN, Hotspot, 5G) und sperren das Abschalten. Aus: im Heim-WLAN wird das lokale DNS genutzt, nur unterwegs DoH."
         />
         <Checkbox
           label="Letzte Sperren offline cachen & durchsetzen"
           checked={draft.offlineCache}
           onChange={(offlineCache) => setDraft({ ...draft, offlineCache })}
-          description="Ist AdGuard nicht erreichbar, beantwortet das Backend Roaming-Anfragen selbst: bekannte Sperren werden weiter blockiert, alles andere ueber einen Fallback-Resolver aufgeloest."
+          description="Ist AdGuard nicht erreichbar, beantwortet das Backend Roaming-Anfragen selbst: bekannte Sperren werden weiter blockiert, alles andere über einen Fallback-Resolver aufgelöst."
         />
         {!draft.enforce && (
           <div>
@@ -130,12 +133,12 @@ function AntiBypassCard({ roaming, onSaved }: { roaming: RoamingSettings; onSave
             </div>
             <div className="flex gap-2">
               <Input className="flex-1" value={ssid} onChange={(e) => setSsid(e.target.value)} placeholder="FRITZ!Box 7590 XY" />
-              <Button disabled={!ssid.trim()} onClick={() => { setDraft({ ...draft, homeSsids: [...new Set([...draft.homeSsids, ssid.trim()])] }); setSsid(""); }}>Hinzufuegen</Button>
+              <Button disabled={!ssid.trim()} onClick={() => { setDraft({ ...draft, homeSsids: [...new Set([...draft.homeSsids, ssid.trim()])] }); setSsid(""); }}>Hinzufügen</Button>
             </div>
           </div>
         )}
-        <p className="rounded-xl border border-line bg-bg/40 p-3 text-xs leading-relaxed text-dim">
-          Ehrlicher Hinweis: Auf nicht betreuten (unsupervised) iPhones kann ein Profil immer entfernt werden, &quot;Abschalten sperren&quot; greift erst mit Apple Configurator/MDM. Das Dashboard meldet deshalb Geraete, die sich laenger als 24 Std nicht ueber verschluesseltes DNS melden. Bei Android laesst sich Privates DNS in den Einstellungen aendern, ausser mit Family Link oder einem Device-Owner-Profil.
+        <p className="rounded-xl border border-line bg-bg p-3 text-xs leading-relaxed text-dim">
+          Ehrlicher Hinweis: Auf nicht betreuten (unsupervised) iPhones kann ein Profil immer entfernt werden, &quot;Abschalten sperren&quot; greift erst mit Apple Configurator/MDM. Das Dashboard meldet deshalb Geräte, die sich länger als 24 Std nicht über verschlüsseltes DNS melden. Bei Android lässt sich Privates DNS in den Einstellungen ändern, ausser mit Family Link oder einem Device-Owner-Profil.
         </p>
       </div>
     </Card>
@@ -173,7 +176,7 @@ function DnsCard() {
             <div>
               <p className="mb-1 text-xs text-dim">Blockmodus</p>
               <p className="font-mono text-xs">{data.info.blocking_mode}{data.info.blocking_ipv4 ? ` → ${data.info.blocking_ipv4}` : ""}</p>
-              {data.info.blocking_mode !== "custom_ip" && <p className="mt-1 text-xs text-warn">Fuer die eigene Sperrseite in AdGuard den Blockmodus &quot;Benutzerdefinierte IP&quot; mit der IP dieses LXC setzen.</p>}
+              {data.info.blocking_mode !== "custom_ip" && <p className="mt-1 text-xs text-warn">Für die eigene Sperrseite in AdGuard den Blockmodus &quot;Benutzerdefinierte IP&quot; mit der IP dieses LXC setzen.</p>}
             </div>
           </div>
           <div className="space-y-3">
@@ -186,7 +189,7 @@ function DnsCard() {
                 <Sparkline points={points.slice(-96)} />
               </div>
             ))}
-            {Object.keys(data.series).length === 0 && <p className="text-xs text-dim">Die erste Messung laeuft alle 5 Minuten.</p>}
+            {Object.keys(data.series).length === 0 && <p className="text-xs text-dim">Die erste Messung läuft alle 5 Minuten.</p>}
           </div>
           <Button loading={testing} onClick={async () => {
             setTesting(true);

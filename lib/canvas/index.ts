@@ -8,10 +8,10 @@ import { hexToRgb } from "./util";
 
 export type { ThemeDefinition, ThemeId } from "./types";
 
-export const THEMES: ThemeDefinition[] = [matrixTheme, cyberTerminalTheme, midnightObsidianTheme, neonTokyoTheme, bioluminescenceTheme];
+export const THEMES: ThemeDefinition[] = [midnightObsidianTheme, matrixTheme, bioluminescenceTheme, neonTokyoTheme, cyberTerminalTheme];
 
 export function getTheme(id: string | null | undefined): ThemeDefinition {
-  return THEMES.find((theme) => theme.id === id) ?? matrixTheme;
+  return THEMES.find((theme) => theme.id === id) ?? midnightObsidianTheme;
 }
 
 /** Setzt die Theme-Farben als CSS-Variablen (Tailwind nutzt rgb(var(--accent) / alpha)). */
@@ -36,7 +36,7 @@ export interface ThreadlinesHandle {
  */
 export function createThreadlines(canvas: HTMLCanvasElement, initialTheme: ThemeId, initialIntensity = 0.7): ThreadlinesHandle {
   const ctx = canvas.getContext("2d", { alpha: false });
-  if (!ctx) throw new Error("Canvas 2D wird nicht unterstuetzt.");
+  if (!ctx) throw new Error("Canvas 2D wird nicht unterstützt.");
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
   const pointer: Pointer = { x: -9999, y: -9999, vx: 0, vy: 0, active: false, pulses: [] };
   let renderer: Renderer = getTheme(initialTheme).create();

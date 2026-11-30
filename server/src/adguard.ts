@@ -223,13 +223,13 @@ export function newClient(name: string, ids: string[]): AdGuardClient {
   };
 }
 
-/** Normalisiert eine Domain-Eingabe (URL, *.domain, Gross/Kleinschreibung) auf den reinen Hostnamen. */
+/** Normalisiert eine Domain-Eingabe (URL, *.domain, Groß/Kleinschreibung) auf den reinen Hostnamen. */
 export function normalizeDomain(input: string): string {
   let value = input.trim().toLowerCase();
   value = value.replace(/^[a-z]+:\/\//, "").replace(/^\*\./, "").replace(/^\|\|/, "").replace(/\^.*$/, "");
   value = value.split("/")[0].split(":")[0].replace(/\.$/, "");
   if (!/^(?=.{1,253}$)([a-z0-9_]([a-z0-9_-]{0,61}[a-z0-9_])?\.)*[a-z0-9_]([a-z0-9_-]{0,61}[a-z0-9_])?$/.test(value)) {
-    throw new AdGuardError(`"${input}" ist keine gueltige Domain.`, 400);
+    throw new AdGuardError(`"${input}" ist keine gültige Domain.`, 400);
   }
   return value;
 }

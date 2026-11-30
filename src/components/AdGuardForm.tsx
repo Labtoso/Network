@@ -48,12 +48,12 @@ export function AdGuardForm({ onSaved }: { onSaved?(): void }) {
           type="password"
           value={password}
           onChange={(e) => setPassword(e.target.value)}
-          placeholder={hasPassword ? "•••••••• (unveraendert)" : ""}
+          placeholder={hasPassword ? "•••••••• (unverändert)" : ""}
           autoComplete="current-password"
         />
       </div>
       <p className="text-xs text-dim">
-        Quelle aktuell: <span className="font-mono text-fg">{source === "database" ? "Panel (verschluesselt in SQLite)" : source === "env" ? ".env auf dem Server" : "nicht gesetzt"}</span>
+        Quelle aktuell: <span className="font-mono text-fg">{source === "database" ? "Panel (verschlüsselt in SQLite)" : source === "env" ? ".env auf dem Server" : "nicht gesetzt"}</span>
       </p>
       <div className="flex flex-wrap gap-2">
         <Button icon={<PlugZap className="h-4 w-4" />} loading={busy === "test"} onClick={async () => {
@@ -79,7 +79,7 @@ export function AdGuardForm({ onSaved }: { onSaved?(): void }) {
         </Button>
       </div>
       {test && (
-        <div className="space-y-2 rounded-xl border border-line bg-bg/50 p-3 text-sm">
+        <div className="space-y-2 rounded-xl border border-line bg-bg p-3 text-sm">
           <div className="flex items-start gap-2">
             {test.ok ? <CheckCircle2 className="mt-0.5 h-4 w-4 text-ok" /> : <XCircle className="mt-0.5 h-4 w-4 text-danger" />}
             <span>{test.ok ? `AdGuard Home v${test.status?.version} erreichbar (${test.ms} ms), Schutz ${test.status?.protection_enabled ? "aktiv" : "pausiert"}.` : test.error}</span>

@@ -10,11 +10,11 @@ export function cx(...parts: (string | false | null | undefined)[]): string {
 
 export function Card({ children, className, title, icon, action }: { children: ReactNode; className?: string; title?: string; icon?: ReactNode; action?: ReactNode }) {
   return (
-    <section className={cx("rounded-2xl border border-line bg-panel/80 p-4 backdrop-blur-md sm:p-5", className)}>
+    <section className={cx("rounded-xl border border-line bg-panel p-4 sm:p-5", className)}>
       {(title || action) && (
         <header className="mb-4 flex items-center justify-between gap-3">
-          <h2 className="flex items-center gap-2 text-sm font-semibold tracking-tight text-fg">
-            {icon && <span className="text-accent">{icon}</span>}
+          <h2 className="flex items-center gap-2 text-sm font-semibold text-fg">
+            {icon && <span className="text-dim">{icon}</span>}
             {title}
           </h2>
           {action}
@@ -37,8 +37,8 @@ export function Button({
   ...rest
 }: ButtonHTMLAttributes<HTMLButtonElement> & { variant?: ButtonVariant; loading?: boolean; icon?: ReactNode; size?: "sm" | "md" }) {
   const styles: Record<ButtonVariant, string> = {
-    primary: "bg-accent text-bg hover:brightness-110 border-transparent font-semibold",
-    outline: "border-line bg-bg/40 text-fg hover:border-accent/60 hover:text-accent",
+    primary: "bg-accent text-white hover:bg-accent2 border-transparent font-medium",
+    outline: "border-line bg-panel text-fg hover:bg-fg/5",
     ghost: "border-transparent text-dim hover:text-fg hover:bg-fg/5",
     danger: "border-danger/40 text-danger hover:bg-danger/10",
   };
@@ -48,8 +48,8 @@ export function Button({
       {...rest}
       disabled={rest.disabled || loading}
       className={cx(
-        "inline-flex select-none items-center justify-center gap-2 rounded-xl border transition active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50",
-        size === "sm" ? "h-8 px-2.5 text-xs" : "h-10 px-3.5 text-sm",
+        "inline-flex select-none items-center justify-center gap-2 rounded-lg border transition-colors disabled:cursor-not-allowed disabled:opacity-50",
+        size === "sm" ? "h-8 px-2.5 text-xs" : "h-9 px-3.5 text-sm",
         styles[variant],
         className,
       )}
@@ -75,13 +75,9 @@ export function Toggle({ checked, onChange, label, description, disabled }: { ch
         aria-checked={checked}
         disabled={disabled}
         onClick={() => onChange(!checked)}
-        className={cx("relative mt-0.5 h-6 w-11 shrink-0 rounded-full border transition", checked ? "border-accent bg-accent/80" : "border-line bg-bg")}
+        className={cx("relative mt-0.5 h-5 w-9 shrink-0 rounded-full transition-colors", checked ? "bg-accent" : "bg-line")}
       >
-        <motion.span
-          layout
-          transition={{ type: "spring", stiffness: 500, damping: 32 }}
-          className={cx("absolute top-0.5 h-[18px] w-[18px] rounded-full", checked ? "right-0.5 bg-bg" : "left-0.5 bg-dim")}
-        />
+        <span className={cx("absolute top-0.5 h-4 w-4 rounded-full bg-white transition-all", checked ? "left-[18px]" : "left-0.5")} />
       </button>
     </label>
   );
@@ -92,14 +88,14 @@ export function Checkbox({ checked, onChange, label, description }: { checked: b
     <label className="flex cursor-pointer items-start gap-3">
       <input type="checkbox" checked={checked} onChange={(e) => onChange(e.target.checked)} className="mt-0.5 h-4 w-4 shrink-0 accent-[rgb(var(--accent))]" />
       <span>
-        <span className="block font-mono text-sm text-fg">{label}</span>
+        <span className="block text-sm text-fg">{label}</span>
         {description && <span className="mt-0.5 block text-xs leading-relaxed text-dim">{description}</span>}
       </span>
     </label>
   );
 }
 
-const fieldClass = "w-full rounded-xl border border-line bg-bg/60 px-3 py-2 text-sm text-fg placeholder:text-dim/70 outline-none transition focus:border-accent/70 focus:ring-2 focus:ring-accent/20";
+const fieldClass = "w-full rounded-lg border border-line bg-bg px-3 py-2 text-sm text-fg placeholder:text-dim/70 outline-none transition-colors focus:border-accent focus:ring-1 focus:ring-accent";
 
 export function Input({ label, hint, className, ...rest }: InputHTMLAttributes<HTMLInputElement> & { label?: string; hint?: ReactNode }) {
   return (
@@ -134,21 +130,20 @@ export function Select({ label, children, className, ...rest }: SelectHTMLAttrib
 
 export function Badge({ children, tone = "neutral" }: { children: ReactNode; tone?: "neutral" | "ok" | "warn" | "danger" | "accent" }) {
   const tones = {
-    neutral: "border-line text-dim",
-    ok: "border-ok/40 text-ok",
-    warn: "border-warn/40 text-warn",
-    danger: "border-danger/40 text-danger",
-    accent: "border-accent/40 text-accent",
+    neutral: "bg-fg/5 text-dim",
+    ok: "bg-ok/10 text-ok",
+    warn: "bg-warn/10 text-warn",
+    danger: "bg-danger/10 text-danger",
+    accent: "bg-accent/10 text-accent",
   };
-  return <span className={cx("inline-flex items-center gap-1 whitespace-nowrap rounded-full border px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider", tones[tone])}>{children}</span>;
+  return <span className={cx("inline-flex items-center gap-1 whitespace-nowrap rounded-md px-1.5 py-0.5 text-[11px] font-medium", tones[tone])}>{children}</span>;
 }
 
 export function StatusDot({ ok, pulse }: { ok: boolean | null; pulse?: boolean }) {
   const color = ok === null ? "bg-dim" : ok ? "bg-ok" : "bg-danger";
   return (
     <span className="relative inline-flex h-2.5 w-2.5">
-      {pulse && ok && <span className={cx("absolute inline-flex h-full w-full animate-ping rounded-full opacity-60", color)} />}
-      <span className={cx("relative inline-flex h-2.5 w-2.5 rounded-full", color)} />
+            <span className={cx("relative inline-flex h-2.5 w-2.5 rounded-full", color)} />
     </span>
   );
 }
@@ -156,7 +151,7 @@ export function StatusDot({ ok, pulse }: { ok: boolean | null; pulse?: boolean }
 export function Spinner({ label }: { label?: string }) {
   return (
     <div className="flex items-center justify-center gap-2 py-10 text-sm text-dim">
-      <Loader2 className="h-4 w-4 animate-spin text-accent" />
+      <Loader2 className="h-4 w-4 animate-spin" />
       {label ?? "Lade…"}
     </div>
   );
@@ -164,7 +159,7 @@ export function Spinner({ label }: { label?: string }) {
 
 export function ErrorBox({ message, onRetry }: { message: string; onRetry?: () => void }) {
   return (
-    <div className="flex flex-col items-start gap-3 rounded-xl border border-danger/30 bg-danger/5 p-4 text-sm text-danger">
+    <div className="flex flex-col items-start gap-3 rounded-lg border border-danger/30 bg-danger/5 p-4 text-sm text-danger">
       <span>{message}</span>
       {onRetry && (
         <Button size="sm" variant="danger" onClick={onRetry}>
@@ -176,7 +171,7 @@ export function ErrorBox({ message, onRetry }: { message: string; onRetry?: () =
 }
 
 export function Empty({ children }: { children: ReactNode }) {
-  return <div className="rounded-xl border border-dashed border-line px-4 py-8 text-center text-sm text-dim">{children}</div>;
+  return <div className="rounded-lg border border-dashed border-line px-4 py-8 text-center text-sm text-dim">{children}</div>;
 }
 
 export function Sheet({ open, onClose, title, children }: { open: boolean; onClose(): void; title: string; children: ReactNode }) {
@@ -195,7 +190,7 @@ export function Sheet({ open, onClose, title, children }: { open: boolean; onClo
     <AnimatePresence>
       {open && (
         <motion.div className="fixed inset-0 z-50 flex items-end justify-center sm:items-center" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
-          <div className="absolute inset-0 bg-black/70 backdrop-blur-sm" onClick={onClose} />
+          <div className="absolute inset-0 bg-black/60" onClick={onClose} />
           <motion.div
             role="dialog"
             aria-modal="true"
@@ -204,11 +199,11 @@ export function Sheet({ open, onClose, title, children }: { open: boolean; onClo
             animate={{ y: 0, opacity: 1 }}
             exit={{ y: 40, opacity: 0 }}
             transition={{ type: "spring", stiffness: 380, damping: 34 }}
-            className="relative max-h-[88vh] w-full overflow-y-auto rounded-t-3xl border border-line bg-panel p-5 pb-[calc(1.25rem+env(safe-area-inset-bottom))] shadow-glow sm:max-w-xl sm:rounded-3xl"
+            className="relative max-h-[88vh] w-full overflow-y-auto rounded-t-2xl border border-line bg-panel p-5 pb-[calc(1.25rem+env(safe-area-inset-bottom))] sm:max-w-xl sm:rounded-xl"
           >
             <div className="mb-4 flex items-center justify-between">
               <h3 className="text-base font-semibold">{title}</h3>
-              <button type="button" onClick={onClose} className="rounded-lg p-1.5 text-dim hover:bg-fg/5 hover:text-fg" aria-label="Schliessen">
+              <button type="button" onClick={onClose} className="rounded-lg p-1.5 text-dim hover:bg-fg/5 hover:text-fg" aria-label="Schließen">
                 <X className="h-5 w-5" />
               </button>
             </div>
@@ -222,22 +217,19 @@ export function Sheet({ open, onClose, title, children }: { open: boolean; onClo
 
 export function Tabs<T extends string>({ value, onChange, items }: { value: T; onChange(value: NoInfer<T>): void; items: { id: NoInfer<T>; label: string; icon?: ReactNode }[] }) {
   return (
-    <div className="no-scrollbar -mx-1 mb-4 flex gap-1 overflow-x-auto px-1">
+    <div className="no-scrollbar mb-5 flex gap-5 overflow-x-auto border-b border-line">
       {items.map((item) => (
         <button
           key={item.id}
           type="button"
           onClick={() => onChange(item.id)}
           className={cx(
-            "relative flex shrink-0 items-center gap-1.5 rounded-xl px-3 py-2 text-sm transition",
-            value === item.id ? "text-bg" : "text-dim hover:text-fg",
+            "-mb-px flex shrink-0 items-center gap-1.5 border-b-2 pb-2.5 pt-1 text-sm transition-colors",
+            value === item.id ? "border-accent text-fg" : "border-transparent text-dim hover:text-fg",
           )}
         >
-          {value === item.id && <motion.span layoutId="tabs-pill" className="absolute inset-0 rounded-xl bg-accent" transition={{ type: "spring", stiffness: 420, damping: 34 }} />}
-          <span className="relative flex items-center gap-1.5">
-            {item.icon}
-            {item.label}
-          </span>
+          {item.icon}
+          {item.label}
         </button>
       ))}
     </div>
@@ -248,7 +240,7 @@ export function PageTitle({ title, subtitle, action }: { title: string; subtitle
   return (
     <div className="mb-5 flex items-end justify-between gap-3">
       <div>
-        <h1 className="text-2xl font-semibold tracking-tight">{title}</h1>
+        <h1 className="text-xl font-semibold">{title}</h1>
         {subtitle && <p className="mt-1 text-sm text-dim">{subtitle}</p>}
       </div>
       {action}
@@ -265,7 +257,7 @@ export function CopyField({ value, label, onCopied }: { value: string; label?: s
         onClick={() => {
           void navigator.clipboard?.writeText(value).then(() => onCopied?.());
         }}
-        className="w-full break-all rounded-xl border border-line bg-bg/60 px-3 py-2 text-left font-mono text-xs text-accent transition hover:border-accent/60"
+        className="w-full break-all rounded-lg border border-line bg-bg px-3 py-2 text-left font-mono text-xs text-fg transition-colors hover:border-accent"
         title="Kopieren"
       >
         {value}

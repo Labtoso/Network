@@ -77,8 +77,8 @@ export const config = {
 
 export function assertProductionConfig(): string[] {
   const problems: string[] = [];
-  if (config.jwtSecret.length < 32) problems.push("JWT_SECRET fehlt oder ist kuerzer als 32 Zeichen.");
-  if (config.encryptionKey.length < 32) problems.push("ENCRYPTION_KEY fehlt oder ist kuerzer als 32 Zeichen.");
+  if (config.jwtSecret.length < 32) problems.push("JWT_SECRET fehlt oder ist kürzer als 32 Zeichen.");
+  if (config.encryptionKey.length < 32) problems.push("ENCRYPTION_KEY fehlt oder ist kürzer als 32 Zeichen.");
   if (!config.googleClientId) problems.push("GOOGLE_CLIENT_ID fehlt, Google Login ist deaktiviert.");
   return problems;
 }

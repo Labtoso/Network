@@ -42,16 +42,16 @@ export type GeneralSettings = z.infer<typeof generalSchema>;
 export const DEFAULT_BLOCKPAGE: BlockPageConfig = {
   mode: "studio",
   redirectUrl: "",
-  theme: "matrix",
+  theme: "midnight-obsidian",
   title: "Zugriff gesperrt",
-  alert: "Die Seite {domain} ist fuer {client_name} im Moment gesperrt.",
+  alert: "Die Seite {domain} ist für {client_name} im Moment gesperrt.",
   alertLevel: "warning",
   showDomain: true,
   showClient: true,
   showCountdown: true,
   showRequestButton: true,
   requestHint: "Du brauchst die Seite wirklich? Schick eine Anfrage, der Admin kann sie direkt freigeben.",
-  footer: "Labtoso Network · geschuetzt durch AdGuard Home",
+  footer: "Labtoso Network · geschützt durch AdGuard Home",
   expertMode: false,
   customHtml: "",
 };
@@ -59,8 +59,8 @@ export const DEFAULT_BLOCKPAGE: BlockPageConfig = {
 export const DEFAULT_ROAMING: RoamingSettings = { enforce: true, offlineCache: true, homeSsids: [] };
 
 export const DEFAULT_GENERAL: GeneralSettings = {
-  theme: "matrix",
-  canvasIntensity: 70,
+  theme: "midnight-obsidian",
+  canvasIntensity: 0,
   setupComplete: false,
   notifyUrl: "",
   accessDefaultMinutes: 30,

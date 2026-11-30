@@ -25,7 +25,7 @@ function storage(): Storage | null {
   }
 }
 
-/** Backend-Adresse: im Wizard gesetzter Wert > Build-Variable > gleiche Herkunft (lokal ueber Caddy). */
+/** Backend-Adresse: im Wizard gesetzter Wert > Build-Variable > gleiche Herkunft (lokal über Caddy). */
 export function getApiBase(): string {
   const stored = storage()?.getItem(BASE_KEY);
   const value = stored ?? process.env.NEXT_PUBLIC_API_BASE ?? "";
@@ -101,8 +101,8 @@ export async function api<T>(path: string, options: { method?: string; body?: un
 }
 
 /**
- * Server-Sent Events ueber fetch, damit der Bearer-Header mitgeschickt werden kann
- * (EventSource unterstuetzt keine eigenen Header).
+ * Server-Sent Events über fetch, damit der Bearer-Header mitgeschickt werden kann
+ * (EventSource unterstützt keine eigenen Header).
  */
 export async function streamEvents(
   path: string,

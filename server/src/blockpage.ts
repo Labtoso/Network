@@ -1,12 +1,12 @@
 import { ag, type AdGuardClient, type Schedule } from "./adguard.js";
 import type { BlockPageConfig } from "./settings.js";
 
-export const BLOCK_THEMES: Record<BlockPageConfig["theme"], { bg: string; panel: string; fg: string; dim: string; accent: string; accent2: string; glyphs: string }> = {
-  matrix: { bg: "#050505", panel: "#0a0f0a", fg: "#d1fae5", dim: "#4d7c5a", accent: "#00ff41", accent2: "#00b32d", glyphs: "ｱｲｳｴｵｶｷｸｹｺｻｼｽｾｿﾀﾁﾂﾃﾄﾅﾆﾇﾈﾉﾊﾋﾌﾍﾎﾏﾐﾑﾒﾓﾔﾕﾖﾗﾘﾙﾚﾛﾜﾝ0123456789" },
-  "cyber-terminal": { bg: "#0a0700", panel: "#110c02", fg: "#ffe2a8", dim: "#8a6a2a", accent: "#ffb000", accent2: "#cc8400", glyphs: "0123456789ABCDEF<>/\\|[]{}#$%&*+=" },
-  "midnight-obsidian": { bg: "#050608", panel: "#0b0e13", fg: "#e2e8f0", dim: "#475569", accent: "#38bdf8", accent2: "#0ea5e9", glyphs: "0123456789abcdef.:-+*" },
-  "neon-tokyo": { bg: "#05030f", panel: "#0d0920", fg: "#f5e9ff", dim: "#6b5b95", accent: "#22d3ee", accent2: "#f0abfc", glyphs: "ネオン東京夜光電脳都市0123456789#@%" },
-  bioluminescence: { bg: "#020a07", panel: "#06140f", fg: "#d1fae5", dim: "#2f6b55", accent: "#10b981", accent2: "#34d399", glyphs: "·•∘○◦°⁘⁙⋅∙" },
+export const BLOCK_THEMES: Record<BlockPageConfig["theme"], { bg: string; panel: string; fg: string; dim: string; accent: string; line: string }> = {
+  "midnight-obsidian": { bg: "#0b0b0c", panel: "#131316", fg: "#ededef", dim: "#8b8b94", accent: "#3b82f6", line: "#26262b" },
+  matrix: { bg: "#0b0b0c", panel: "#131316", fg: "#ededef", dim: "#8b8b94", accent: "#22c55e", line: "#26262b" },
+  bioluminescence: { bg: "#0b0b0c", panel: "#131316", fg: "#ededef", dim: "#8b8b94", accent: "#14b8a6", line: "#26262b" },
+  "neon-tokyo": { bg: "#0b0b0c", panel: "#131316", fg: "#ededef", dim: "#8b8b94", accent: "#8b5cf6", line: "#26262b" },
+  "cyber-terminal": { bg: "#0b0b0c", panel: "#131316", fg: "#ededef", dim: "#8b8b94", accent: "#f59e0b", line: "#26262b" },
 };
 
 export function escapeHtml(value: string): string {
@@ -60,7 +60,7 @@ function runtimeScript(vars: BlockVars, preview: boolean): string {
     else poll(id);
   }).catch(function(){poll(id)})},4000);}
   window.NETWORK={requestAccess:function(message){
-    if(D.preview){status("Vorschau: Anfrage wuerde jetzt an den Admin gesendet.");return;}
+    if(D.preview){status("Vorschau: Anfrage würde jetzt an den Admin gesendet.");return;}
     status("Anfrage wird gesendet…");
     fetch("/api/public/access-request",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({domain:D.domain,message:message||""})})
       .then(function(r){return r.json().then(function(b){if(!r.ok)throw new Error(b.error||"Fehler");return b})})
@@ -69,18 +69,6 @@ function runtimeScript(vars: BlockVars, preview: boolean): string {
   }};
   document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("[data-request-access]");if(!t)return;e.preventDefault();var input=document.querySelector("[data-request-message]");window.NETWORK.requestAccess(input?input.value:"");});
 })();
-</script>`;
-}
-
-function canvasScript(theme: (typeof BLOCK_THEMES)[keyof typeof BLOCK_THEMES]): string {
-  return `<canvas id="bg" aria-hidden="true"></canvas><script>
-(function(){var c=document.getElementById("bg"),x=c.getContext("2d"),g=${JSON.stringify(theme.glyphs)},f=16,cols=[],w,h;
-function rs(){w=c.width=innerWidth;h=c.height=innerHeight;cols=[];for(var i=0;i<Math.ceil(w/f);i++)cols.push(Math.random()*h/f)}
-rs();addEventListener("resize",rs);
-function draw(){x.fillStyle="rgba(0,0,0,0.08)";x.fillRect(0,0,w,h);x.font=f+"px monospace";
-for(var i=0;i<cols.length;i++){var ch=g[Math.floor(Math.random()*g.length)];x.fillStyle=Math.random()>0.975?"${theme.fg}":"${theme.accent}";x.globalAlpha=0.55;x.fillText(ch,i*f,cols[i]*f);x.globalAlpha=1;if(cols[i]*f>h&&Math.random()>0.975)cols[i]=0;cols[i]+=0.6}
-requestAnimationFrame(draw)}
-if(!matchMedia("(prefers-reduced-motion: reduce)").matches)draw();})();
 </script>`;
 }
 
@@ -101,14 +89,15 @@ export function renderBlockPage(cfg: BlockPageConfig, vars: BlockVars, options: 
   }
 
   const levelColor = cfg.alertLevel === "critical" ? "#ef4444" : cfg.alertLevel === "info" ? theme.accent : "#f59e0b";
+  const levelText = cfg.alertLevel === "critical" ? "Kritisch" : cfg.alertLevel === "info" ? "Hinweis" : "Gesperrt";
   const rows: string[] = [];
-  if (cfg.showDomain) rows.push(`<div class="row"><span>Domain</span><code>${escapeHtml(vars.domain)}</code></div>`);
-  if (cfg.showClient) rows.push(`<div class="row"><span>Gerät</span><code>${escapeHtml(vars.clientName)}</code></div>`);
-  if (cfg.showCountdown) rows.push(`<div class="row"><span>Sperre endet in</span><code data-countdown>${escapeHtml(formatDuration(vars.remainingMs))}</code></div>`);
+  if (cfg.showDomain) rows.push(`<div class="row"><span>Domain</span><b>${escapeHtml(vars.domain)}</b></div>`);
+  if (cfg.showClient) rows.push(`<div class="row"><span>Gerät</span><b>${escapeHtml(vars.clientName)}</b></div>`);
+  if (cfg.showCountdown) rows.push(`<div class="row"><span>Sperre endet in</span><b data-countdown>${escapeHtml(formatDuration(vars.remainingMs))}</b></div>`);
 
   const request = cfg.showRequestButton
     ? `<div class="req"><p class="hint">${substitute(cfg.requestHint, vars)}</p>
-       <textarea data-request-message maxlength="300" rows="2" placeholder="Warum brauchst du die Seite? (optional)"></textarea>
+       <textarea data-request-message maxlength="300" rows="2" placeholder="Grund (optional)"></textarea>
        <button data-request-access>Zugang anfordern</button><p class="status" data-request-status></p></div>`
     : "";
 
@@ -116,25 +105,24 @@ export function renderBlockPage(cfg: BlockPageConfig, vars: BlockVars, options: 
 <html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex"><title>${escapeHtml(cfg.title)}</title>
 <style>
-*{box-sizing:border-box}html,body{margin:0;height:100%;background:${theme.bg};color:${theme.fg};font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
-#bg{position:fixed;inset:0;width:100%;height:100%;opacity:.35}
-main{position:relative;min-height:100%;display:flex;align-items:center;justify-content:center;padding:24px 16px}
-.card{width:100%;max-width:460px;background:${theme.panel}e6;border:1px solid ${theme.accent}33;border-radius:16px;padding:28px;backdrop-filter:blur(12px);box-shadow:0 0 60px ${theme.accent}14}
-.badge{display:inline-flex;align-items:center;gap:8px;font:600 11px/1 ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;color:${levelColor};border:1px solid ${levelColor}55;border-radius:999px;padding:6px 10px}
-.dot{width:7px;height:7px;border-radius:50%;background:${levelColor};box-shadow:0 0 10px ${levelColor};animation:p 1.6s infinite}@keyframes p{50%{opacity:.3}}
-h1{font-size:28px;line-height:1.15;margin:18px 0 10px;letter-spacing:-.02em}
-.alert{color:${theme.fg}cc;line-height:1.55;margin:0 0 20px}
-.row{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid ${theme.accent}1f;font-size:14px}
-.row span{color:${theme.dim}}.row code{font-family:ui-monospace,"JetBrains Mono",monospace;color:${theme.accent};word-break:break-all;text-align:right}
-.req{margin-top:20px;padding-top:18px;border-top:1px solid ${theme.accent}1f}.hint{font-size:13px;color:${theme.dim};margin:0 0 10px;line-height:1.5}
-textarea{width:100%;background:#00000066;border:1px solid ${theme.accent}33;border-radius:10px;color:${theme.fg};padding:10px;font:inherit;font-size:14px;resize:none}
-button{margin-top:10px;width:100%;border:0;border-radius:10px;padding:13px;font:600 15px/1 inherit;background:${theme.accent};color:${theme.bg};cursor:pointer}
-button:active{transform:scale(.99)}.status{font-size:13px;color:${theme.accent};min-height:18px;margin:10px 0 0}
-footer{margin-top:22px;font-size:11px;color:${theme.dim};text-align:center}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:${theme.bg};color:${theme.fg};font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+main{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px 16px}
+.card{width:100%;max-width:440px;background:${theme.panel};border:1px solid ${theme.line};border-radius:12px;padding:24px}
+.badge{display:inline-block;font-size:12px;font-weight:600;color:${levelColor};background:${levelColor}1a;border-radius:6px;padding:3px 8px}
+h1{font-size:22px;line-height:1.25;margin:14px 0 8px;font-weight:600}
+.alert{color:${theme.dim};margin:0 0 16px}
+.row{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid ${theme.line};font-size:14px}
+.row span{color:${theme.dim}}.row b{font-weight:500;word-break:break-all;text-align:right}
+.req{margin-top:16px;padding-top:16px;border-top:1px solid ${theme.line}}.hint{font-size:14px;color:${theme.dim};margin:0 0 10px}
+textarea{width:100%;background:${theme.bg};border:1px solid ${theme.line};border-radius:8px;color:${theme.fg};padding:9px 10px;font:inherit;font-size:14px;resize:none}
+textarea:focus{outline:none;border-color:${theme.accent}}
+button{margin-top:10px;width:100%;border:0;border-radius:8px;padding:11px;font:inherit;font-weight:600;background:${theme.accent};color:#fff;cursor:pointer}
+.status{font-size:14px;color:${theme.dim};min-height:20px;margin:10px 0 0}
+footer{margin-top:20px;font-size:12px;color:${theme.dim};text-align:center}
 </style></head>
-<body>${canvasScript(theme)}
+<body>
 <main><div class="card">
-<span class="badge"><span class="dot"></span>${cfg.alertLevel === "critical" ? "Kritisch" : cfg.alertLevel === "info" ? "Hinweis" : "Gesperrt"}</span>
+<span class="badge">${levelText}</span>
 <h1>${substitute(cfg.title, vars)}</h1>
 <p class="alert">${substitute(cfg.alert, vars)}</p>
 ${rows.join("")}
@@ -145,7 +133,7 @@ ${runtimeScript(vars, options.preview)}
 </body></html>`;
 }
 
-/* ---------- Zuordnung anfragender Geraete und Restzeit aus dem AdGuard-Zeitplan ---------- */
+/* ---------- Zuordnung anfragender Geräte und Restzeit aus dem AdGuard-Zeitplan ---------- */
 
 let clientCache: { at: number; clients: AdGuardClient[]; auto: { ip: string; name: string }[]; global?: Schedule } | null = null;
 
@@ -202,8 +190,8 @@ function zonedNow(timeZone: string): { day: number; msOfDay: number } {
 }
 
 /**
- * AdGuard-Zeitplaene beschreiben Pausen der Dienst-Sperre. Die Restzeit ist daher die Zeit
- * bis zum Beginn des naechsten Pausenfensters. Ohne Zeitplan: null (unbestimmt).
+ * AdGuard-Zeitpläne beschreiben Pausen der Dienst-Sperre. Die Restzeit ist daher die Zeit
+ * bis zum Beginn des nächsten Pausenfensters. Ohne Zeitplan: null (unbestimmt).
  */
 export function remainingFromSchedule(schedule?: Schedule): number | null {
   if (!schedule) return null;

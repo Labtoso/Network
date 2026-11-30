@@ -1,14 +1,14 @@
 export type ThemeId = "matrix" | "cyber-terminal" | "midnight-obsidian" | "neon-tokyo" | "bioluminescence";
 
 export interface Pointer {
-  /** Position in CSS-Pixeln, -9999 wenn der Zeiger ausserhalb ist. */
+  /** Position in CSS-Pixeln, -9999 wenn der Zeiger außerhalb ist. */
   x: number;
   y: number;
   /** Geschwindigkeit in px/Frame, gedaempft. */
   vx: number;
   vy: number;
   active: boolean;
-  /** Zeitpunkte der letzten Klicks/Taps fuer Ripple-Effekte. */
+  /** Zeitpunkte der letzten Klicks/Taps für Ripple-Effekte. */
   pulses: { x: number; y: number; t: number }[];
 }
 
@@ -21,7 +21,7 @@ export interface FrameContext {
   /** Sekunden seit dem letzten Frame (auf 1/20 s begrenzt). */
   dt: number;
   pointer: Pointer;
-  /** 0..1 aus der Einstellung "Canvas-Intensitaet". */
+  /** 0..1 aus der Einstellung "Canvas-Intensität". */
   intensity: number;
 }
 
