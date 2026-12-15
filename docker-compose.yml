@@ -14,8 +14,8 @@ services:
       - HOSTNAME=0.0.0.0
       - PUBLIC_DOMAIN=${PUBLIC_DOMAIN:-admin.labtoso.de}
       - NEXT_PUBLIC_DOMAIN=${PUBLIC_DOMAIN:-admin.labtoso.de}
-      - ALLOWED_EMAIL=${ALLOWED_EMAIL:-owner@example.com}
-      - NEXT_PUBLIC_ALLOWED_EMAIL=${ALLOWED_EMAIL:-owner@example.com}
+      - ALLOWED_EMAIL=${ALLOWED_EMAIL:-}
+      - NEXT_PUBLIC_ALLOWED_EMAIL=${ALLOWED_EMAIL:-}
       - CF_ZERO_TRUST_STRICT=${CF_ZERO_TRUST_STRICT:-false}
       - ADGUARD_URL=${ADGUARD_URL:-http://192.168.178.67:3001}
       - ADGUARD_USER=${ADGUARD_USER:-admin}

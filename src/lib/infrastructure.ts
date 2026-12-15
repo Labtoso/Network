@@ -54,7 +54,7 @@ export const DEFAULT_SERVICES: ServiceMonitorItem[] = [
     version: "Next.js 15 · Node LTS",
     description: "Zero-Trust Admin Panel & Live Telemetry Engine",
     logs: [
-      "[SYS] Zero-Trust Policy active: hard-locked to owner@example.com",
+      "[SYS] Zero-Trust Policy active: hard-locked to the owner address",
       "[NET] Listening on 0.0.0.0:3000 (LAN + Tailscale + Cloudflared)",
       "[AUTH] Verified Cf-Access-Authenticated-User-Email header",
     ],

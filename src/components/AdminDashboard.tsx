@@ -224,7 +224,7 @@ export default function AdminDashboard() {
   const [installerOsTab, setInstallerOsTab] = useState<"proxmox" | "linux" | "win">("proxmox");
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
   const [liveLogs, setLiveLogs] = useState<string[]>([
-    "[22:30:01] [ZERO-TRUST] Policy verified: Cf-Access-Authenticated-User-Email = owner@example.com",
+    "[22:30:01] [ZERO-TRUST] Policy verified: Cf-Access-Authenticated-User-Email = owner verified",
     "[22:30:02] [CLOUDFLARED] QUIC mux tunnel active -> fra06.cloudflare.net (14ms)",
     "[22:30:04] [TAILSCALE] Peer 100.94.18.42 online via WireGuard direct UDP/41641",
     "[22:30:06] [ADGUARD] DNS sinkhole 192.168.178.67:53 healthy (HaGeZi Multi PRO + NSFW active)",
@@ -618,7 +618,7 @@ export default function AdminDashboard() {
         `✓ Installed curl, wget, git, jq, openssl, iptables, Node.js 22 LTS, pnpm, Docker & Tailscale`,
         `✓ Generated Root-CA certificate & configured Cloudflare Zero-Trust Tunnel Token`,
         `✓ Cloned Labtoso/Network to /opt/network & executed ./manage.sh install`,
-        `✓ Panel live at https://admin.labtoso.de (Protected for owner@example.com)`,
+        `✓ Panel live at https://admin.labtoso.de (Protected by Cloudflare Access)`,
       ],
     },
   };
@@ -1020,7 +1020,7 @@ export default function AdminDashboard() {
               />
             </button>
 
-            {/* ZERO-TRUST USER BADGE ("Eingeloggt als owner@example.com") */}
+            {/* ZERO-TRUST USER BADGE ("Eingeloggt als <owner>") */}
             <div className="relative">
               <button
                 type="button"

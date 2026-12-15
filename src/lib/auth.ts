@@ -1,7 +1,7 @@
 export const ALLOWED_OWNER_EMAIL =
   process.env.ALLOWED_EMAIL ||
   process.env.NEXT_PUBLIC_ALLOWED_EMAIL ||
-  "owner@example.com";
+  "";
 
 export const PUBLIC_ZERO_TRUST_DOMAIN =
   process.env.PUBLIC_DOMAIN ||
@@ -43,7 +43,7 @@ export function extractEmailFromCfJwt(jwt: string | null): string | null {
 
 /**
  * Validates incoming request headers against the Hard Access-Policy
- * (`owner@example.com`) via Cloudflare Zero Trust or Tailnet fallback.
+ * (ALLOWED_EMAIL from .env) via Cloudflare Zero Trust or Tailnet fallback.
  */
 export function resolveZeroTrustIdentity(
   headers: Headers,

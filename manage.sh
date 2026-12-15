@@ -12,7 +12,7 @@ SERVICE_FILE="/etc/systemd/system/${APP_NAME}.service"
 CF_SERVICE_FILE="/etc/systemd/system/${APP_NAME}-cloudflared.service"
 PORT="${PORT:-3000}"
 DOMAIN="${PUBLIC_DOMAIN:-admin.labtoso.de}"
-OWNER_EMAIL="${ALLOWED_EMAIL:-owner@example.com}"
+OWNER_EMAIL="${ALLOWED_EMAIL:-$(grep -E '^ALLOWED_EMAIL=' "${APP_DIR}/.env" 2>/dev/null | cut -d= -f2- | tr -d ' "\r' || true)}"
 MIN_NODE_MAJOR=20
 
 c_blue="\033[38;5;39m"
@@ -144,6 +144,17 @@ cmd_install() {
     say "Creating .env configuration from .env.example..."
     cp .env.example .env
     chmod 600 .env 2>/dev/null || true
+  fi
+  if [ -f ".env" ] && grep -qE '^ALLOWED_EMAIL=$' .env; then
+    if [ -z "$OWNER_EMAIL" ] && [ -t 0 ]; then
+      read -r -p "  Google address that may open the panel: " OWNER_EMAIL
+      OWNER_EMAIL="${OWNER_EMAIL//[[:space:]]/}"
+    fi
+    if [ -n "$OWNER_EMAIL" ]; then
+      sed -i "s|^ALLOWED_EMAIL=.*|ALLOWED_EMAIL=${OWNER_EMAIL}|; s|^NEXT_PUBLIC_ALLOWED_EMAIL=.*|NEXT_PUBLIC_ALLOWED_EMAIL=${OWNER_EMAIL}|" .env
+    else
+      warn "ALLOWED_EMAIL is empty in .env: access through Cloudflare stays blocked until you set it."
+    fi
   fi
   if [ -f ".env" ] && ! grep -q "^DATABASE_URL=" .env; then
     echo 'DATABASE_URL="file:./dev.db"' >> .env

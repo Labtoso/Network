@@ -112,7 +112,7 @@ Der öffentliche Zugriff benötigt einen DNS-Eintrag für `admin.labtoso.de`, ei
    - **Authorized redirect URIs:** `https://<dein-team-name>.cloudflareaccess.com/cdn-cgi/access/callback`
 3. Trage **Client ID** und **Client Secret** in Cloudflare Zero Trust unter **Settings** ➔ **Authentication** ➔ **Login methods** ➔ **Add new** ➔ **Google** ein.
 
-### Schritt 3: Hard Access-Policy für `owner@example.com` aktivieren
+### Schritt 3: Hard Access-Policy für deine Google-Adresse aktivieren
 1. Gehe in Cloudflare Zero Trust auf **Access** ➔ **Applications** ➔ **Add an application** ➔ **Self-hosted**.
 2. **Application Configuration:**
    - **Application name:** `Labtoso Network Control Center`
@@ -121,7 +121,7 @@ Der öffentliche Zugriff benötigt einen DNS-Eintrag für `admin.labtoso.de`, ei
 4. **Policy:**
    - **Policy name:** `Owner Only (Hard Lock)`
    - **Action:** `Allow`
-   - **Include Rule:** Selector `Emails` ➔ Value: `owner@example.com`
+   - **Include Rule:** Selector `Emails` ➔ Value: deine Google-Adresse (dieselbe wie `ALLOWED_EMAIL` in `.env`)
 5. Speichere die Policy. Prüfe den öffentlichen Zugriff aus einem privaten Browserfenster über Cloudflare Access.
 
 ---

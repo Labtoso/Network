@@ -16,7 +16,7 @@ INSTALL_DIR="/opt/network"
 TITLE="Labtoso Network Control Suite"
 TAG="network-admin"
 PUBLIC_DOMAIN="admin.labtoso.de"
-ALLOWED_EMAIL="owner@example.com"
+ALLOWED_EMAIL="${ALLOWED_EMAIL:-}"
 
 c_ok="\033[32m"; c_err="\033[31m"; c_dim="\033[2m"; c_b="\033[1m"; c_off="\033[0m"
 say()  { printf " ${c_ok}✓${c_off} %s\n" "$*"; }
@@ -256,6 +256,13 @@ if [ "$MODE" = advanced ]; then
 fi
 
 # ---------- Optional Secrets (Tailscale & Cloudflare Tunnel) ----------
+if [ -z "$ALLOWED_EMAIL" ]; then
+  ALLOWED_EMAIL=$(whiptail --backtitle "$TITLE" --title "Owner" --inputbox \
+    "Google address that may open https://${PUBLIC_DOMAIN}.\n\nUse the same address in the Cloudflare Access policy." 11 74 3>&1 1>&2 2>&3) || die "Cancelled."
+  ALLOWED_EMAIL="${ALLOWED_EMAIL//[[:space:]]/}"
+  case "$ALLOWED_EMAIL" in *@*.*) ;; *) die "That is not an e-mail address." ;; esac
+fi
+
 TS_KEY=$(whiptail --backtitle "$TITLE" --title "Tailscale (optional) 1/2" --cancel-button "Skip" --passwordbox \
   "Paste your Tailscale Auth-Key (tskey-auth-...) for direct fallback VPN access.\n\nGet one at: login.tailscale.com/admin/settings/keys\nLeave empty and press Enter to skip (you can run 'tailscale up' later)." 13 74 3>&1 1>&2 2>&3) || TS_KEY=""
 TS_KEY="${TS_KEY//[[:space:]]/}"
